@@ -1,0 +1,12 @@
+# Machine-usable doctrine (file 03). Rule ids are referenced by evidence items and QA. Paraphrased; no book text.
+rules:
+  - {id: D-A1, applies_to: [P1], statement: "Policy surprise is the change vs the prior communication, not the level.", source: "BER/GLI"}
+  - {id: D-B1, applies_to: [P2], statement: "Decompose every yield move into real yield and breakeven; equities and gold respond differently.", source: "MIS/GLI"}
+  - {id: D-B2, applies_to: [P2, P6], statement: "Credit widening with falling yields is a growth scare; with rising yields a supply/term-premium shock.", source: "MIS"}
+  - {id: D-C1, applies_to: [P3], statement: "Single prints matter for short windows; persistence and expectations anchoring matter for weekly.", source: "CSS/MIS"}
+  - {id: D-D1, applies_to: [P4], statement: "Do not call recession from one datapoint; require breadth.", source: "CSS"}
+  - {id: D-E1, applies_to: [P10], statement: "Run the five-question triage; only systemic or large strain moves conviction.", source: "CSS"}
+  - {id: D-F1, applies_to: [P8], statement: "Valuation gauges are relative, not timing tools.", source: "BKM/DAM"}
+  - {id: D-G1, applies_to: [P9], statement: "Positioning and crowding dampen conviction; never set direction.", source: "GLI"}
+  - {id: D-G2, applies_to: [all], statement: "Stock-bond correlation sign is a first-class regime variable and selects surprise signs.", source: "GLI"}
+  - {id: D-I1, applies_to: [GC], statement: "Gold real-yield beta is unstable; flag model failure when residual > 2 sigma for > 10 days.", source: "GLI/MIS"}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.venv/
+*.egg-info/
+*.sqlite
+*.db
+.env
+web/demo.html
+web/demo_data.json
+.ruff_cache/

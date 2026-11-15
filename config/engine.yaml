@@ -1,0 +1,85 @@
+engine_version: "1.0.0"
+lookback_days: 504
+neutral_band_fraction: 0.25
+# PLACEHOLDERS tuned on the synthetic world so neutral rate lands ~40-50%; re-tune walk-forward on real data (file 08)
+tau: {overnight: 0.17, rth: 0.03, daily: 0.22, weekly: 0.20}
+half_life_hours: {overnight: 6, rth: 4, daily: 24, weekly: 72}
+s_ref: {overnight: 0.50, rth: 0.12, daily: 0.60, weekly: 0.60}
+label_edges: {low: 40, medium: 70}
+caps:
+  calibration_min_reports: 60        # first 60 reports of a model: max Medium
+  calibration_min_bucket_n: 100      # High locked until bucket n >= this
+  neutral_max_label: medium
+hysteresis_margin: 0.03
+max_updates_per_window: 3
+# driver -> pillar
+drivers:
+  policy_hawkish_repricing: P1
+  real_yield: P2
+  breakeven: P2
+  term_premium: P2
+  inflation_surprise: P3
+  growth_surprise: P4
+  liquidity: P5
+  credit_stress: P6
+  usd: P7
+  revisions: P8
+  geopolitics_systemic: P10
+# horizon -> pillar weight (file 04 section 5; initial priors, to be tuned walk-forward)
+horizon_weights:
+  overnight: {P1: 1.0, P2: 1.0, P3: 0.6, P4: 0.5, P5: 0.3, P6: 0.7, P7: 1.0, P8: 0.3, P10: 0.9}
+  rth:       {P1: 0.8, P2: 0.9, P3: 1.0, P4: 1.0, P5: 0.4, P6: 0.7, P7: 0.6, P8: 0.4, P10: 0.5}
+  daily:     {P1: 0.8, P2: 0.8, P3: 0.8, P4: 0.8, P5: 0.6, P6: 0.7, P7: 0.6, P8: 0.6, P10: 0.4}
+  weekly:    {P1: 1.0, P2: 0.8, P3: 0.9, P4: 0.9, P5: 0.8, P6: 0.9, P7: 0.5, P8: 0.9, P10: 0.2}
+# Sensitivity priors (doctrine, file 04 section 3). --- = 1.0, -- = 0.66, - = 0.33. Per +1 z of driver.
+# Entries with {pos_corr, neg_corr} are regime-selected by the stock-bond correlation sign;
+# entries with {default, stagflation} are selected by the growth/inflation quadrant.
+betas:
+  NQ:
+    policy_hawkish_repricing: -0.66
+    real_yield: -1.0
+    breakeven: -0.33
+    term_premium: -0.66
+    inflation_surprise: -0.66
+    growth_surprise: {pos_corr: -0.33, neg_corr: 0.33}
+    liquidity: 0.66
+    credit_stress: -0.66
+    usd: -0.33
+    revisions: 0.66
+    geopolitics_systemic: -0.33
+  ES:
+    policy_hawkish_repricing: -0.33
+    real_yield: -0.66
+    breakeven: -0.33
+    term_premium: -0.66
+    inflation_surprise: -0.33
+    growth_surprise: 0.33
+    liquidity: 0.33
+    credit_stress: -0.66
+    usd: -0.33
+    revisions: 0.66
+    geopolitics_systemic: -0.33
+  RTY:
+    policy_hawkish_repricing: -0.66
+    real_yield: -0.66
+    breakeven: -0.33
+    term_premium: -1.0
+    inflation_surprise: -0.66
+    growth_surprise: 0.66
+    liquidity: 0.33
+    credit_stress: -1.0
+    usd: 0.0
+    revisions: 0.66
+    geopolitics_systemic: -0.33
+  GC:
+    policy_hawkish_repricing: -0.33
+    real_yield: -1.0
+    breakeven: 0.0
+    term_premium: 0.33
+    inflation_surprise: {default: -0.33, stagflation: 0.33}
+    growth_surprise: -0.33
+    liquidity: 0.33
+    credit_stress: 0.33
+    usd: -0.66
+    revisions: 0.0
+    geopolitics_systemic: 0.66

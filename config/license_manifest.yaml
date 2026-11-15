@@ -1,0 +1,10 @@
+# What we may store / display / redistribute per source. VERIFY current terms before use; fill before M1 acceptance.
+sources:
+  fred_alfred: {store: true, display_derived: true, redistribute_raw: unverified, note: "St. Louis Fed terms; some series (ICE BofA) carry third-party limits"}
+  treasury_gov: {store: true, display_derived: true, redistribute_raw: true, note: "US government data"}
+  nyfed: {store: true, display_derived: true, redistribute_raw: true}
+  bls_bea: {store: true, display_derived: true, redistribute_raw: true}
+  cftc_cot: {store: true, display_derived: true, redistribute_raw: true}
+  cboe_vol_indices: {store: unverified, display_derived: true, redistribute_raw: unverified}
+  futures_vendor: {store: unverified, display_derived: unverified, redistribute_raw: false, note: "choose vendor (Databento/CME); never show raw ticks"}
+  consensus_vendor: {store: unverified, display_derived: unverified, redistribute_raw: false}

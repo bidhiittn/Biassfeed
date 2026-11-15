@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f8">
+<title>BiasFeed · Macro Bias</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#17202e;--mut:#5d6878;--line:#d9dfe8;--acc:#2f5fd0;--bull:#2e7d5b;--bear:#a5373d;--neu:#a6761d;--bullbg:#eef6f1;--bearbg:#f9eeee;--neubg:#f8f3e6;--chip:#e3eee8;--pad:16px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e131b;--card:#161d28;--ink:#e8edf5;--mut:#9aa7ba;--line:#2a3443;--acc:#7da2ff;--bull:#8fd5b5;--bear:#e9b8a9;--neu:#e2c27d;--bullbg:#14241d;--bearbg:#2a1a1b;--neubg:#272213;--chip:#1c3328;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e131b;--card:#161d28;--ink:#e8edf5;--mut:#9aa7ba;--line:#2a3443;--acc:#7da2ff;--bull:#8fd5b5;--bear:#e9b8a9;--neu:#e2c27d;--bullbg:#14241d;--bearbg:#2a1a1b;--neubg:#272213;--chip:#1c3328;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 calc(84px + env(safe-area-inset-bottom,0))}
+main{max-width:640px;margin:0 auto;padding:0 var(--pad)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 4px}
+.top h1{font-size:22px;margin:0}.top small{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}
+.ib{border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mut);font-size:13px}
+.syn{background:var(--neubg);color:var(--neu);border-radius:8px;padding:6px 10px;font-size:12px;margin:6px 0}
+.seg{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;background:var(--card);line-height:1.2}
+.seg button b{display:block;font-size:14px}.seg button span{font-size:11px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.seg button[aria-pressed=true] span{color:#e6edff}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:4px 0 10px}
+.tabs button{flex:1;padding:10px;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc);font-weight:600}
+.dr{display:flex;gap:8px;align-items:center;position:relative}
+.dr .dbtn{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left}
+.dr .nav{border:1px solid var(--line);border-radius:12px;width:44px;height:44px;background:var(--card)}
+.cal{position:absolute;z-index:5;top:52px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 24px #0003}
+.cal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.grid .dn{color:var(--mut);font-size:11px}.grid button{height:40px;border-radius:8px;position:relative}
+.grid button[aria-current=date]{outline:2px solid var(--acc)}.grid button:disabled{opacity:.35}
+.grid i{position:absolute;left:50%;bottom:4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;border:1.5px solid var(--mut)}
+.grid i.bullish{background:var(--bull);border-color:var(--bull)}.grid i.bearish{background:var(--bear);border-color:var(--bear)}.grid i.neutral{background:var(--mut);border-color:var(--mut)}
+.chip{display:inline-block;margin:12px 0 4px;padding:5px 10px;border-radius:10px;background:var(--chip);color:var(--bull);font-size:13px}
+.chip.u{background:var(--neubg);color:var(--neu)}.chip.a{background:var(--line);color:var(--mut)}
+.clock{color:var(--mut);font-size:13px;margin:2px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--mut);border-radius:16px;padding:18px var(--pad);margin:8px 0}
+.card.bullish{border-top-color:var(--bull);background:var(--bullbg)}.card.bearish{border-top-color:var(--bear);background:var(--bearbg)}.card.neutral{border-top-color:var(--neu);background:var(--neubg)}
+.kick{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--mut);text-transform:uppercase}
+.win{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.bias{display:flex;align-items:center;gap:10px;font-size:40px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+.bias svg{width:30px;height:30px}.bullish .bias{color:var(--bull)}.bearish .bias{color:var(--bear)}.neutral .bias{color:var(--neu)}
+.main{margin:6px 0 12px}.cv{font-weight:600;color:var(--mut)}.meta{color:var(--mut);font-size:13px;margin:2px 0}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;gap:10px}
+summary::-webkit-details-marker{display:none}summary em{font-style:normal;color:var(--mut);font-weight:500;min-width:22px}
+details>div{padding:0 14px 14px;color:var(--ink);font-size:15px}
+details ul{margin:6px 0;padding-left:18px}li{margin:6px 0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;color:var(--mut);text-transform:uppercase}
+.out{display:flex;gap:10px;align-items:center;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:10px 12px;margin:10px 0;font-size:14px}
+.g{font-weight:700;padding:2px 8px;border-radius:8px}.g.hit{background:var(--bullbg);color:var(--bull)}.g.miss{background:var(--bearbg);color:var(--bear)}.g.flat{background:var(--line);color:var(--mut)}
+.foot{color:var(--mut);font-size:12px;margin:14px 0}
+.kpi{font-size:34px;font-weight:800}.bar{height:8px;border-radius:4px;background:var(--line);margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
+.rl{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+nav.bar2{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0))}
+nav.bar2 button{flex:1;padding:8px 2px;border-radius:12px;color:var(--mut);font-size:12px}nav.bar2 button b{display:block;font-size:15px}
+nav.bar2 button[aria-current=page]{background:var(--chip);color:var(--acc);font-weight:700}
+.heat{display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;font-size:12px;align-items:center}.heat button{border-radius:10px;padding:8px 2px;border:1px solid var(--line);text-align:center;background:var(--card)}
+.heat .bullish{color:var(--bull);background:var(--bullbg)}.heat .bearish{color:var(--bear);background:var(--bearbg)}.heat .neutral{color:var(--neu);background:var(--neubg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav class="bar2" id="nav" aria-label="Assets"></nav>
+<script>
+let DATA=/*DATA*/null;
+const $=s=>document.querySelector(s),ASSETS=['ES','NQ','RTY','GC'];
+const HZ=[['overnight','Overnight','6 p.m.–8:30 a.m.'],['rth','RTH','9:30 a.m.–4 p.m.'],['daily','Daily','18:00–17:00'],['weekly','Weekly','Sun–Fri']];
+const KICK={overnight:'Overnight macro outlook',rth:'Cash session macro outlook',daily:'Daily macro outlook',weekly:'Weekly macro outlook'};
+const ARW={bullish:'M7 17 17 7M9 7h8v8',bearish:'M7 7l10 10M17 9v8H9',neutral:'M5 12h14M14 7l5 5-5 5'};
+const S={view:'today',inst:'NQ',hz:'overnight',tab:'brief',date:null,cal:false,calM:null};
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=new Map();let ready=false,t0=Date.now(),demoBase=null,DT=[];
+const ET=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',...o}).format(d);
+const nowMs=()=>demoBase!=null?demoBase+(Date.now()-t0):Date.now();
+function etOffsetMs(local){ // wall-clock ET string (no tz) -> epoch ms
+  const g=new Date(local+'Z'),f=ET(g,{timeZoneName:'short',hour:'numeric'});
+  return g.getTime()+(/EDT/.test(f)?4:5)*3600000}
+function fdate(iso){return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(new Date(iso+'T00:00:00Z'))}
+const ftime=(s)=>{const d=new Date(s);return ET(d,{month:'short',day:'numeric'})+' at '+ET(d,{hour:'numeric',minute:'2-digit'})+' '+ET(d,{timeZoneName:'short'}).split(' ').pop()};
+const lbl=l=>({low:'Low',medium:'Medium',high:'High'}[l]);
+function init(d){
+  DATA=d;DT=Object.keys(d.dates);
+  d.reports.forEach(r=>{const k=r.i+'|'+r.h+'|'+r.d;(R.get(k)||R.set(k,[]).get(k)).push(r)});
+  if(d.meta.demo_now){const m=d.meta.demo_now;demoBase=etOffsetMs(m.slice(0,19));}
+  const last=d.reports.map(r=>r.d).sort().pop();
+  S.date=/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)?location.hash.slice(1):(demoBase?new Date(demoBase).toISOString().slice(0,10):last);
+  try{const t=localStorage.getItem('bf_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+  ready=true;render();setInterval(tick,30000)}
+function tick(){const c=$('#clk');if(c)c.textContent=clockText()}
+const clockText=()=>'New York time · '+ET(new Date(nowMs()),{hour:'numeric',minute:'2-digit'})+' '+ET(new Date(nowMs()),{timeZoneName:'short'}).split(' ').pop();
+const rep=(i,h,d)=>{if(h==='weekly'){const w=DATA.reports.filter(r=>r.i===i&&r.h==='weekly'&&r.ws.slice(0,10)<=d&&d<=r.we.slice(0,10));return w.length?w[w.length-1]:null}const v=R.get(i+'|'+h+'|'+d);return v?v[v.length-1]:null};
+function chip(r){
+  const n=nowMs();if(!r){const td=ET(new Date(n),{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/(\d+)\/(\d+)\/(\d+)/,'$3-$1-$2');return S.date>=td?['Upcoming · not yet published','u']:['No report for this date','a']}
+  const a=new Date(r.ws).getTime(),b=new Date(r.we).getTime();
+  const v2=r.v>1?' · updated in session (v'+r.v+')':'';
+  if(n<a)return['Upcoming'+v2,'u'];
+  if(n<b){const m={overnight:'Overnight session active',rth:ET(new Date(n),{hour:'numeric',hour12:false})<12?'NY AM in progress':'RTH in progress',daily:'Daily window active',weekly:'Week in progress'};return[m[r.h]+v2,'']}
+  const sameDay=ET(new Date(n),{year:'numeric',month:'2-digit',day:'2-digit'})===ET(new Date(b),{year:'numeric',month:'2-digit',day:'2-digit'});
+  return[(sameDay?'Session complete':'Archived · session ended')+v2,sameDay?'':'a']}
+function card(r){
+  const a=ARW[r.b],o=r.out;
+  const li=(x,f)=>x&&x.length?'<ul>'+x.map(f).join('')+'</ul>':'<p class="meta">None flagged.</p>';
+  return `<article class="card ${r.b}" aria-label="${esc(lbl(r.l))} conviction ${r.b}">
+<div class="kick">${KICK[r.h]}</div><div class="win">${r.i} · ${esc(r.c)} · ${ftime(r.ws)} → ${ftime(r.we)}</div>
+<div class="bias" aria-label="${r.b[0].toUpperCase()+r.b.slice(1)}, ${r.l} conviction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${a}"/></svg>${r.b[0].toUpperCase()+r.b.slice(1)}</div>
+<p class="main">${esc(r.m)}</p>
+<div class="cv">${lbl(r.l)} conviction · ${Math.round(r.s)}/100</div>
+<div class="meta">${r.p!=null?Math.round(r.p*100)+'% sign-correct historically (n='+r.n+')':'Calibrating (n='+r.n+'): probability not yet shown'}</div>
+<div class="meta">Evidence cutoff ${ftime(r.cut)} · Prepared ${ftime(r.prep)}</div>
+${o?`<div class="out"><span class="g ${o.g}">${o.g.toUpperCase()}</span><span>${(o.ret*100).toFixed(2)}% realized · ${(o.ret/o.imp).toFixed(2)}× the implied move</span></div>`:''}
+<details open><summary><em>01</em>Why this window</summary><div><p>${esc(r.w)}</p></div></details>
+<details><summary><em>02</em>Opposing case</summary><div>${li(r.o,x=>'<li>'+esc(x)+'</li>')}${r.dc&&r.dc.length?'<p class="meta">Considered and discounted: '+esc(r.dc.join('; '))+'</p>':''}</div></details>
+<details><summary><em>03</em>What would change it</summary><div>${li(r.x,x=>'<li>'+esc(x)+'</li>')}</div></details>
+<details><summary><em>04</em>Key reasons</summary><div>${li(r.r,x=>'<li><span class="tag">'+esc(x[0])+'</span>'+esc(x[1])+'</li>')}</div></details>
+<details><summary><em>05</em>Events in this window</summary><div>${li(r.e,x=>'<li><b>'+esc(x[0])+'</b> · '+ftime(x[1])+' · '+esc(x[2])+' importance · consensus '+esc(x[3])+'</li>')}</div></details>
+<details><summary><em>06</em>Change since prior report</summary><div>${li(r.g,x=>'<li>'+esc(x)+'</li>')}</div></details>
+<p class="foot">Model ${esc(r.mv)} · report v${r.v} · hash ${esc(r.hs)} · data ${esc(r.dh)}${r.cap&&r.cap.length?' · caps: '+esc(r.cap.join(', ')):''}<br>Educational macro analysis; not investment advice. Futures involve substantial risk of loss; past performance is not indicative.</p></article>`}
+function calendar(){
+  const [y,m]=S.calM.split('-').map(Number),first=new Date(Date.UTC(y,m-1,1)),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=first.getUTCDay();
+  const map=(DATA.dates[S.inst+'|'+S.hz])||{};let cells=['S','M','T','W','T','F','S'].map(x=>`<div class="dn">${x}</div>`).join('')+'<div></div>'.repeat(lead);
+  for(let d=1;d<=dim;d++){const iso=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,b=map[iso]||(rep(S.inst,S.hz,iso)||{}).b;
+    cells+=`<button data-d="${iso}" ${iso===S.date?'aria-current="date"':''} aria-label="${fdate(iso)}${b?', '+b:''}">${d}<i class="${b||''}"></i></button>`}
+  return `<div class="cal" role="dialog" aria-label="Choose date"><header><button class="ib" data-m="-1" aria-label="Previous month">‹</button><span>${new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',year:'numeric'}).format(first)}</span><button class="ib" data-m="1" aria-label="Next month">›</button></header><div class="grid">${cells}</div></div>`}
+function track(){
+  const t=DATA.track[S.inst]||DATA.track.ALL,o=t.overall,pc=x=>x==null?'–':(x*100).toFixed(1)+'%';
+  const rows=Object.entries(t.by_label).map(([k,v])=>`<tr><td>${lbl(k)}</td><td>${v.n}</td><td>${pc(v.sign_accuracy)}</td><td>${v.sign_ci?pc(v.sign_ci[0])+'–'+pc(v.sign_ci[1]):'–'}</td></tr>`).join('');
+  const hz=Object.entries(t.by_horizon).map(([k,v])=>`<tr><td>${k}</td><td>${v.n}</td><td>${pc(v.sign_accuracy)}</td><td>${pc(v.neutral_hit_rate)}</td></tr>`).join('');
+  const cal=t.calibration?t.calibration.reliability.map(b=>`<tr><td>${Math.round(b.mean_pred*100)}%</td><td>${Math.round(b.realized*100)}%</td><td>${b.n}</td></tr>`).join(''):'';
+  const rc=(DATA.recent[S.inst]||[]).slice(0,12).map(x=>`<button class="rl" data-open="${x[0]}|${x[1]}"><span>${fdate(x[0]).replace(/, \d{4}/,'')} · ${x[1]} · ${x[2]}</span><span class="g ${x[4]}">${x[4]}</span></button>`).join('');
+  return `<section class="card"><div class="kick">Track record · ${S.inst} · all published reports</div>
+<div class="kpi">${pc(o.sign_accuracy)}</div><div class="meta">Directional sign accuracy excluding flats · 95% CI ${o.sign_ci?pc(o.sign_ci[0])+'–'+pc(o.sign_ci[1]):'–'} · n=${o.n} (strict ${pc(o.strict)}) · ${o.neutral_n} neutral calls</div>
+<div class="bar"><i style="width:${(o.sign_accuracy||0)*100}%"></i></div>
+<h3>By conviction</h3><table><tr><th>Label</th><th>n</th><th>Hit</th><th>95% CI</th></tr>${rows}</table>
+<h3>By horizon</h3><table><tr><th>Horizon</th><th>n</th><th>Hit</th><th>Neutral ok</th></tr>${hz}</table>
+${cal?`<h3>Calibration</h3><table><tr><th>Predicted</th><th>Realized</th><th>n</th></tr>${cal}</table><p class="meta">Brier ${t.calibration.brier.toFixed(3)} · ECE ${t.calibration.ece.toFixed(3)}</p>`:'<p class="meta">Calibration appears once 20+ probabilities are graded.</p>'}
+<h3>Recent reports</h3>${rc}
+<p class="foot">Hit: move beyond ¼ of the market-implied move in the called direction. Miss: beyond ¼ the other way. Flat: otherwise. Neutral hit: inside ¼; miss: beyond 1×. Every report is included, misses too. Synthetic data.</p></section>`}
+function today(){
+  const lat=(i,h)=>{const m=DATA.dates[i+'|'+h]||{},ks=Object.keys(m).sort(),d=ks[ks.length-1];const r=d&&rep(i,h,d);return r};
+  let h='<div class="heat"><span></span>'+HZ.map(x=>`<b>${x[1]}</b>`).join('');
+  ASSETS.forEach(i=>{h+=`<b>${i}</b>`;HZ.forEach(z=>{const r=lat(i,z[0]);h+=r?`<button class="${r.b}" data-go="${i}|${z[0]}|${r.d}" aria-label="${i} ${z[1]} ${r.b}, ${r.l} conviction">${r.b[0].toUpperCase()}<br><small>${lbl(r.l)}</small></button>`:'<span></span>'})});
+  return `<section class="card"><div class="kick">Today · latest bias by asset and horizon</div><p class="meta">Tap a cell to open the report. Calls are capped to Low/Medium until calibration data exists.</p>${h}</div></section>`}
+function render(){
+  if(!ready)return;
+  const m=DATA.meta;let h=`<div class="top"><h1>${S.view==='today'?'Today':S.inst}<small>${S.view==='today'?'overview':(rep(S.inst,S.hz,S.date)||{c:''}).c}</small></h1><button class="ib" id="th" aria-label="Toggle theme">◐</button></div>${m.synthetic?'<div class="syn" role="note">SYNTHETIC DEMO DATA — layout reference only, not market information.</div>':''}`;
+  if(S.view==='today'){h+=today()}else{
+    h+='<div class="seg" role="group" aria-label="Horizon">'+HZ.map(z=>`<button data-hz="${z[0]}" aria-pressed="${S.hz===z[0]}"><b>${z[1]}</b><span>${z[2]}</span></button>`).join('')+'</div>';
+    h+=`<div class="tabs" role="tablist"><button role="tab" data-tab="brief" aria-selected="${S.tab==='brief'}">Brief</button><button role="tab" data-tab="track" aria-selected="${S.tab==='track'}">Track record</button></div>`;
+    if(S.tab==='track'){h+=track()}else{
+      const r=rep(S.inst,S.hz,S.date),[c,k]=chip(r);
+      h+=`<div class="dr"><button class="nav" data-step="-1" aria-label="Previous report">‹</button><button class="dbtn" id="db" aria-haspopup="dialog">${fdate(S.date)}</button><button class="nav" data-step="1" aria-label="Next report">›</button>${S.cal?calendar():''}</div>`;
+      h+=`<span class="chip ${k}" role="status">${esc(c)}</span><div class="clock" id="clk">${clockText()}</div>`;
+      h+=r?card(r):`<div class="card"><div class="kick">No report</div><p class="main">No report was published for ${S.inst} ${S.hz} on ${fdate(S.date)}. Weekends and exchange holidays carry no report; dates outside the data range are not in this demo.</p></div>`}}
+  $('#app').innerHTML=h;
+  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a])).map(x=>`<button data-view="${x[0]}" ${((S.view==='today'&&x[0]==='today')||S.view===x[0])?'aria-current="page"':''}><b>${x[0]==='today'?'◫':x[1]}</b>${x[0]==='today'?'Today':'&nbsp;'}</button>`).join('');
+  history.replaceState(null,'','#'+S.date)}
+function stepDate(n){const m=DATA.dates[S.inst+'|'+S.hz]||{},ks=Object.keys(m).sort();let i=ks.findIndex(x=>x>=S.date);if(i<0)i=ks.length;const j=n<0?(ks[i]===S.date?i-1:i-1):(ks[i]===S.date?i+1:i);if(ks[j])S.date=ks[j]}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.view){S.view=d.view==='today'?'today':'asset';if(d.view!=='today')S.inst=d.view;S.cal=false}
+  else if(d.hz){S.hz=d.hz;S.cal=false}else if(d.tab)S.tab=d.tab;
+  else if(d.step)stepDate(+d.step);else if(b.id==='db'){S.cal=!S.cal;S.calM=S.date.slice(0,7)}
+  else if(d.m){const [y,m]=S.calM.split('-').map(Number),n=new Date(Date.UTC(y,m-1+(+d.m),1));S.calM=n.toISOString().slice(0,7)}
+  else if(d.d){S.date=d.d;S.cal=false}
+  else if(d.go){const [i,h,dd]=d.go.split('|');Object.assign(S,{view:'asset',inst:i,hz:h,date:dd,tab:'brief'})}
+  else if(d.open){const [dd,h]=d.open.split('|');Object.assign(S,{hz:h,date:dd,tab:'brief'})}
+  else if(b.id==='th'){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('bf_theme',t)}catch(x){}return}
+  else return;
+  render()});
+addEventListener('hashchange',()=>{if(/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)&&location.hash.slice(1)!==S.date){S.date=location.hash.slice(1);render()}});
+if(DATA)init(DATA);else fetch('demo_data.json').then(r=>r.json()).then(init).catch(()=>fetch('/v1/overview').then(()=>{$('#app').textContent='Connect data: build demo_data.json or point the client at the API.'}).catch(()=>{$('#app').textContent='No data source found.'}));
+</script>
+</body>
+</html>

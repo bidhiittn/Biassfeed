@@ -1,0 +1,9 @@
+# Official CME notices override the rule-based calendar. Never guess: add an entry with the notice URL/date.
+# Format:
+#   2026-11-27:
+#     early_close: "13:00"      # ET, cash/equity-index
+#     source: "CME Group holiday notice <id>"
+#   2026-12-25:
+#     closed: true
+#     source: "CME Group holiday notice <id>"
+overrides: {}

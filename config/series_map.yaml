@@ -1,0 +1,14 @@
+# driver -> series construction (point-in-time). z = robust z of the diff_days change vs trailing history. sign flips orientation
+# so that + z always means "driver up" as defined in docs/DATA_DICTIONARY.md. Verify every series id against the live source.
+drivers:
+  real_yield:               {source: series, series: UST_REAL_10YR, diff_days: 5, sign: 1}
+  policy_hawkish_repricing: {source: series, series: UST_PAR_2YR, diff_days: 5, sign: 1}   # proxy until FF/SOFR futures are snapshotted
+  breakeven:                {source: series, series: UST_PAR_10YR, minus: UST_REAL_10YR, diff_days: 5, sign: 1}
+  term_premium:             {source: series, series: THREEFYTP10, diff_days: 5, sign: 1}
+  credit_stress:            {source: series, series: BAMLH0A0HYM2, diff_days: 5, sign: 1}
+  usd:                      {source: series, series: DTWEXBGS, diff_days: 5, sign: 1}
+  inflation_surprise:       {source: events, kinds: [CPI, PCE]}
+  growth_surprise:          {source: events, kinds: [NFP, ISM]}
+  liquidity:                {source: unavailable, note: "needs H.4.1 reserves + RRP - TGA connector"}
+  revisions:                {source: unavailable, note: "needs I/B/E/S-class estimates"}
+  geopolitics_systemic:     {source: events_triage}
