@@ -92,6 +92,12 @@ def validate_report(report: dict, packet: dict, now: dt.datetime | None = None) 
     if len(fresh) < 2:
         fails.append(Failure("freshness", f"{len(fresh)} fresh evidence items (<2)"))
 
+    if packet.get("doctrine"):  # never copy retrieved book text: paraphrase only
+        from .kb import verbatim_overlap
+        chunks = [c["text"] for c in packet["doctrine"]]
+        for name, text in texts:
+            if verbatim_overlap(text, chunks):
+                fails.append(Failure("copied_doctrine", name))
     if DISCLAIMER_MARKER not in report.get("disclaimer", "").lower():
         fails.append(Failure("disclaimer", "missing"))
     return fails

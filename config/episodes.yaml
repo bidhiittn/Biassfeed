@@ -1,0 +1,42 @@
+# Financial history episodes (own paraphrase). `features` are STYLIZED peak-fragility z-scores on a 0-3 scale (analyst judgment,
+# for analog matching only; not measurements). `checked` lists facts verified against the supplied books; other facts are general
+# knowledge and must be verified before display as precise claims. Book codes: KIN Kindleberger, SOR Sorkin, CHA Chancellor, LOW Lowenstein.
+stages:
+  displacement: "An exogenous shock (new technology, policy change, war, financial innovation) opens profitable opportunities."
+  boom: "Credit expands to finance the new opportunities; investment and prices rise."
+  euphoria: "Overtrading: speculation on price rises, leverage and new entrants; fundamentals matter less."
+  distress: "Insiders take profits; a trigger exposes fragility; asset prices stall or fall; funding tightens."
+  panic: "Revulsion and discredit: forced selling, flight to cash, runs; a lender of last resort is the stabilizer."
+episodes:
+  - {id: tulip_1636, name: "Dutch tulip bulb mania", years: [1636, 1637], kind: speculative_mania, books: [KIN], checked: ["covered as the earliest bubble in the box of major episodes (KIN)"],
+     features: {credit_growth: 1.0, leverage: 1.0, valuation: 3.0, complacency: 2.0, speculative_finance: 3.0, rates_too_low: 0.0, liquidity_mismatch: 0.5},
+     trigger: "Contract trading in bulbs detached prices from use value.", lesson: "Prices can detach from fundamentals through contract trading alone; the end came abruptly."}
+  - {id: south_sea_1720, name: "South Sea Bubble", years: [1719, 1720], kind: speculative_mania, books: [KIN], checked: ["South Sea and Mississippi bubbles of 1719-1720 (KIN)"],
+     features: {credit_growth: 2.0, leverage: 2.0, valuation: 3.0, complacency: 2.5, speculative_finance: 3.0, rates_too_low: 1.0, liquidity_mismatch: 1.0},
+     trigger: "Debt-for-equity conversion scheme fed a state-linked share boom.", lesson: "Policy-linked schemes plus easy credit can drive a mania; insiders sell first."}
+  - {id: us_1929, name: "1929 US stock market crash", years: [1929], kind: equity_bubble_crash, books: [KIN], checked: ["crash of October 1929 discussed in KIN"],
+     features: {credit_growth: 2.0, leverage: 2.5, valuation: 3.0, complacency: 2.5, speculative_finance: 3.0, rates_too_low: 1.0, liquidity_mismatch: 2.0},
+     trigger: "Margin-financed speculation met tightening and a loss of confidence.", lesson: "Leverage on margin converts a price fall into forced selling; the policy response to the aftermath mattered more than the crash."}
+  - {id: asia_1997, name: "Asian financial crisis", years: [1997], kind: currency_crisis, books: [KIN, LOW], checked: ["Thai baht decline in early July 1997 (KIN)"],
+     features: {credit_growth: 2.5, leverage: 2.5, valuation: 1.5, complacency: 2.0, speculative_finance: 2.0, rates_too_low: 0.5, liquidity_mismatch: 3.0},
+     trigger: "Pegged currencies with short-term foreign-currency debt faced a run.", lesson: "Currency mismatch plus short-term foreign funding makes pegs fragile."}
+  - {id: ltcm_1998, name: "Long-Term Capital Management", years: [1998], kind: leverage_unwind, books: [LOW, KIN],
+     checked: ["Russia declared a debt moratorium on Monday, August 17, 1998 (LOW)", "a fund recapitalization of about $3.65 billion was raised from banks (LOW)", "capital of about $3.6 billion; leverage of 28 to 1 at end of 1995, excluding derivatives (LOW)", "the crisis reached its peak on Wednesday, September 23, 1998 (LOW)", "the Fed's response helped create the 'Greenspan put' view (CHA)"],
+     features: {credit_growth: 1.5, leverage: 3.0, valuation: 1.5, complacency: 3.0, speculative_finance: 2.0, rates_too_low: 0.5, liquidity_mismatch: 3.0},
+     trigger: "A Russian default widened spreads everywhere at once; convergence trades with high leverage lost together.", lesson: "Diversification fails when positions share a hidden liquidity factor; high leverage turns a spread shock into insolvency and a private rescue."}
+  - {id: dotcom_2000, name: "Dot-com bubble", years: [1999, 2000, 2001], kind: equity_bubble_crash, books: [KIN, CHA], checked: [],
+     features: {credit_growth: 1.5, leverage: 1.5, valuation: 3.0, complacency: 2.5, speculative_finance: 3.0, rates_too_low: 1.0, liquidity_mismatch: 0.5},
+     trigger: "A technology displacement priced for perfection met rising rates.", lesson: "Valuation extremes are poor timing tools; the unwind took more than a year."}
+  - {id: gfc_2008, name: "Global financial crisis", years: [2007, 2008, 2009], kind: banking_crisis, books: [SOR, KIN, CHA],
+     checked: ["Lehman Brothers filed for bankruptcy on Monday, September 15, 2008 (SOR)", "AIG support of $85 billion (SOR)", "Bear Stearns sale to JPMorgan, initially at $2 a share and raised to $10 (SOR)", "a money market fund 'broke the buck' (Reserve Primary, 97 cents) (SOR)", "a $700 billion rescue request (SOR)"],
+     features: {credit_growth: 2.5, leverage: 3.0, valuation: 2.5, complacency: 3.0, speculative_finance: 2.5, rates_too_low: 2.0, liquidity_mismatch: 3.0},
+     trigger: "Housing credit losses hit highly leveraged, short-term-funded intermediaries.", lesson: "Interconnected leverage plus runs on short-term funding forced emergency lender-of-last-resort action; money fund breaks spread the run."}
+  - {id: covid_2020, name: "March 2020 dash for cash", years: [2020], kind: liquidity_crisis, books: [KIN], checked: [],
+     features: {credit_growth: 1.0, leverage: 2.0, valuation: 2.0, complacency: 2.0, speculative_finance: 1.0, rates_too_low: 2.0, liquidity_mismatch: 2.5},
+     trigger: "A pandemic shock caused a rush to cash; Treasury market intermediation seized.", lesson: "Even safe assets can lose liquidity when intermediaries and leveraged basis positions unwind together."}
+  - {id: uk_ldi_2022, name: "UK gilt and LDI stress", years: [2022], kind: liquidity_crisis, books: [CHA], checked: [],
+     features: {credit_growth: 1.0, leverage: 2.5, valuation: 1.5, complacency: 2.0, speculative_finance: 1.0, rates_too_low: 2.5, liquidity_mismatch: 3.0},
+     trigger: "A fast rise in long gilt yields triggered collateral calls on leveraged pension strategies.", lesson: "Years of low rates built leveraged duration positions that a rate shock can force to liquidate."}
+  - {id: svb_2023, name: "Regional bank stress", years: [2023], kind: banking_crisis, books: [KIN, CHA], checked: [],
+     features: {credit_growth: 1.5, leverage: 1.5, valuation: 1.0, complacency: 2.0, speculative_finance: 0.5, rates_too_low: 2.5, liquidity_mismatch: 3.0},
+     trigger: "Unrealized bond losses and concentrated uninsured deposits met a fast run.", lesson: "Duration mismatch funded by flighty deposits fails quickly once rates rise."}

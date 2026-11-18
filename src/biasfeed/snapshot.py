@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS event(id TEXT PRIMARY KEY, name TEXT, release_ts REAL
 
 
 def connect(path: str = ":memory:") -> sqlite3.Connection:
-    db = sqlite3.connect(path)
+    db = sqlite3.connect(path, check_same_thread=False)
     db.executescript(SCHEMA)
     db.executescript(EVENT_SCHEMA)
     return db

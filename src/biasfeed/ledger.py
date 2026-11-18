@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS outcome(report_key TEXT PRIMARY KEY, ret REAL, implie
 CREATE TABLE IF NOT EXISTS override_log(id INTEGER PRIMARY KEY AUTOINCREMENT, report_key TEXT, user TEXT, ts TEXT,
   reason TEXT, before_json TEXT, after_json TEXT);
 CREATE TABLE IF NOT EXISTS flag(name TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS coverage_request(symbol TEXT PRIMARY KEY, status TEXT, n INT, first_ts TEXT, last_ts TEXT);
 CREATE INDEX IF NOT EXISTS i_run ON bias_run(instrument, horizon, window_end_ts);
 """
 GRADE_LAG = dt.timedelta(minutes=15)
@@ -22,7 +23,7 @@ GRADE_LAG = dt.timedelta(minutes=15)
 
 class Ledger:
     def __init__(self, path: str = ":memory:"):
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 
@@ -89,3 +90,12 @@ class Ledger:
     def flag(self, name: str, default: str = "0") -> str:
         r = self.db.execute("SELECT value FROM flag WHERE name=?", (name,)).fetchone()
         return r[0] if r else default
+
+    def request_coverage(self, symbol: str, status: str, ts: str) -> int:
+        with self.db:
+            self.db.execute("INSERT INTO coverage_request VALUES(?,?,1,?,?) ON CONFLICT(symbol) DO UPDATE SET n=n+1, last_ts=excluded.last_ts",
+                            (symbol, status, ts, ts))
+        return self.db.execute("SELECT n FROM coverage_request WHERE symbol=?", (symbol,)).fetchone()[0]
+
+    def coverage_requests(self) -> list[dict]:
+        return [dict(r) for r in self.db.execute("SELECT * FROM coverage_request ORDER BY n DESC, symbol")]

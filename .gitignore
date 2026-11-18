@@ -10,3 +10,5 @@ __pycache__/
 web/demo.html
 web/demo_data.json
 .ruff_cache/
+knowledge/*.sqlite
+knowledge/*.txt

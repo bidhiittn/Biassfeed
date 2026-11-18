@@ -25,12 +25,16 @@ drivers:
   usd: P7
   revisions: P8
   geopolitics_systemic: P10
+  policy_gap: P1            # rule-implied minus market-implied policy rate (+ = market too dovish = hawkish repricing risk)
+  fed_communication: P1     # role-weighted hawk-dove change in Fed communication (+ = hawkish)
+  consumer_strength: P4     # consumer health composite (+ = stronger)
+  research_signal: P11      # synthesis of the 29 research sources, already price-bias oriented (+ = bullish for the asset)
 # horizon -> pillar weight (file 04 section 5; initial priors, to be tuned walk-forward)
 horizon_weights:
-  overnight: {P1: 1.0, P2: 1.0, P3: 0.6, P4: 0.5, P5: 0.3, P6: 0.7, P7: 1.0, P8: 0.3, P10: 0.9}
-  rth:       {P1: 0.8, P2: 0.9, P3: 1.0, P4: 1.0, P5: 0.4, P6: 0.7, P7: 0.6, P8: 0.4, P10: 0.5}
-  daily:     {P1: 0.8, P2: 0.8, P3: 0.8, P4: 0.8, P5: 0.6, P6: 0.7, P7: 0.6, P8: 0.6, P10: 0.4}
-  weekly:    {P1: 1.0, P2: 0.8, P3: 0.9, P4: 0.9, P5: 0.8, P6: 0.9, P7: 0.5, P8: 0.9, P10: 0.2}
+  overnight: {P1: 1.0, P2: 1.0, P3: 0.6, P4: 0.5, P5: 0.3, P6: 0.7, P7: 1.0, P8: 0.3, P10: 0.9, P11: 0.4}
+  rth:       {P1: 0.8, P2: 0.9, P3: 1.0, P4: 1.0, P5: 0.4, P6: 0.7, P7: 0.6, P8: 0.4, P10: 0.5, P11: 0.2}
+  daily:     {P1: 0.8, P2: 0.8, P3: 0.8, P4: 0.8, P5: 0.6, P6: 0.7, P7: 0.6, P8: 0.6, P10: 0.4, P11: 0.6}
+  weekly:    {P1: 1.0, P2: 0.8, P3: 0.9, P4: 0.9, P5: 0.8, P6: 0.9, P7: 0.5, P8: 0.9, P10: 0.2, P11: 1.0}
 # Sensitivity priors (doctrine, file 04 section 3). --- = 1.0, -- = 0.66, - = 0.33. Per +1 z of driver.
 # Entries with {pos_corr, neg_corr} are regime-selected by the stock-bond correlation sign;
 # entries with {default, stagflation} are selected by the growth/inflation quadrant.
@@ -47,6 +51,10 @@ betas:
     usd: -0.33
     revisions: 0.66
     geopolitics_systemic: -0.33
+    policy_gap: -0.33
+    fed_communication: -0.5
+    consumer_strength: 0.2
+    research_signal: 0.6
   ES:
     policy_hawkish_repricing: -0.33
     real_yield: -0.66
@@ -59,6 +67,10 @@ betas:
     usd: -0.33
     revisions: 0.66
     geopolitics_systemic: -0.33
+    policy_gap: -0.2
+    fed_communication: -0.33
+    consumer_strength: 0.4
+    research_signal: 0.6
   RTY:
     policy_hawkish_repricing: -0.66
     real_yield: -0.66
@@ -71,6 +83,10 @@ betas:
     usd: 0.0
     revisions: 0.66
     geopolitics_systemic: -0.33
+    policy_gap: -0.4
+    fed_communication: -0.5
+    consumer_strength: 0.5
+    research_signal: 0.5
   GC:
     policy_hawkish_repricing: -0.33
     real_yield: -1.0
@@ -83,3 +99,7 @@ betas:
     usd: -0.66
     revisions: 0.0
     geopolitics_systemic: 0.66
+    policy_gap: -0.2
+    fed_communication: -0.33
+    consumer_strength: -0.2
+    research_signal: 0.6

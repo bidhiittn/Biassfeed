@@ -16,10 +16,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 4px}
 .top h1{font-size:22px;margin:0}.top small{color:var(--mut);font-weight:500;font-size:13px;margin-left:6px}
 .ib{border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mut);font-size:13px}
-.syn{background:var(--neubg);color:var(--neu);border-radius:8px;padding:6px 10px;font-size:12px;margin:6px 0}
+.syn{background:var(--neubg);color:var(--neu);border-radius:8px;padding:4px 10px;font-size:11px;margin:6px 0}
 .seg{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
-.seg button{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;background:var(--card);line-height:1.2}
-.seg button b{display:block;font-size:14px}.seg button span{font-size:11px;color:var(--mut)}
+.seg button{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 8px;text-align:left;background:var(--card);line-height:1.2}
+.seg button b{display:block;font-size:14px}.seg button span{font-size:10.5px;color:var(--mut);white-space:nowrap}.seg .pill{flex:0 0 auto}
 .seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.seg button[aria-pressed=true] span{color:#e6edff}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin:4px 0 10px}
 .tabs button{flex:1;padding:10px;color:var(--mut);border-bottom:2px solid transparent}
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
 summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;gap:10px}
 summary::-webkit-details-marker{display:none}summary em{font-style:normal;color:var(--mut);font-weight:500;min-width:22px}
-details>div{padding:0 14px 14px;color:var(--ink);font-size:15px}
+details>div>p:first-child{margin-top:0}details>div{padding:0 14px 14px;color:var(--ink);font-size:15px}
 details ul{margin:6px 0;padding-left:18px}li{margin:6px 0}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;color:var(--mut);text-transform:uppercase}
 .out{display:flex;gap:10px;align-items:center;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:10px 12px;margin:10px 0;font-size:14px}
@@ -57,25 +57,34 @@ details ul{margin:6px 0;padding-left:18px}li{margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
 .rl{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
 nav.bar2{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0))}
-nav.bar2 button{flex:1;padding:8px 2px;border-radius:12px;color:var(--mut);font-size:12px}nav.bar2 button b{display:block;font-size:15px}
+nav.bar2 button{flex:1;padding:8px 2px;border-radius:12px;color:var(--mut);font-size:12px}nav.bar2 button b{display:block;font-size:14px}nav.bar2 button small{display:block;font-size:10px;font-weight:500;opacity:.8}
 nav.bar2 button[aria-current=page]{background:var(--chip);color:var(--acc);font-weight:700}
 .heat{display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;font-size:12px;align-items:center}.heat button{border-radius:10px;padding:8px 2px;border:1px solid var(--line);text-align:center;background:var(--card)}
 .heat .bullish{color:var(--bull);background:var(--bullbg)}.heat .bearish{color:var(--bear);background:var(--bearbg)}.heat .neutral{color:var(--neu);background:var(--neubg)}
+ .sb{position:relative;margin:8px 0 2px}.sb input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.sl{position:absolute;z-index:6;left:0;right:0;top:48px;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003;max-height:60vh;overflow:auto}
+.sl li{margin:0}.sl button{width:100%;text-align:left;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}.sl button:hover,.sl button[aria-selected=true]{background:var(--chip)}
+.sl small{color:var(--mut)}.st{font-size:11px;border-radius:6px;padding:1px 6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.st.covered,.st.derived{color:var(--bull);border-color:var(--bull)}.st.indicative{color:var(--neu);border-color:var(--neu)}
+.mt{display:flex;gap:4px;margin:8px 0}.mt i{flex:1;height:10px;border-radius:5px;background:var(--line)}.mt i.on{background:var(--mut)}.mt.bullish i.on{background:var(--bull)}.mt.bearish i.on{background:var(--bear)}
+.mtl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin:-2px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.chain{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:10px 0;font-size:14px}.chain b{display:block}.chain span{color:var(--mut)}
+.evi{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.evi:last-child{border:0}.tw{overflow-x:auto}.tw table{min-width:520px;font-size:12px}.stn{font-size:11px;padding:1px 6px;border-radius:6px}.stn.supports{background:var(--bullbg);color:var(--bull)}.stn.contradicts{background:var(--bearbg);color:var(--bear)}
+.pill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card);font-size:13px}.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
-<main id="app" aria-live="polite"></main>
+<main><div id="hd"></div><div id="sb"></div><div id="app" aria-live="polite"></div></main>
 <nav class="bar2" id="nav" aria-label="Assets"></nav>
 <script>
 let DATA=/*DATA*/null;
 const $=s=>document.querySelector(s),ASSETS=['ES','NQ','RTY','GC'];
-const HZ=[['overnight','Overnight','6 p.m.–8:30 a.m.'],['rth','RTH','9:30 a.m.–4 p.m.'],['daily','Daily','18:00–17:00'],['weekly','Weekly','Sun–Fri']];
+const HZ=[['overnight','Overnight','6p–8:30a'],['rth','RTH','9:30a–4p'],['daily','Daily','6p–5p'],['weekly','Weekly','Sun–Fri']];
 const KICK={overnight:'Overnight macro outlook',rth:'Cash session macro outlook',daily:'Daily macro outlook',weekly:'Weekly macro outlook'};
 const ARW={bullish:'M7 17 17 7M9 7h8v8',bearish:'M7 7l10 10M17 9v8H9',neutral:'M5 12h14M14 7l5 5-5 5'};
-const S={view:'today',inst:'NQ',hz:'overnight',tab:'brief',date:null,cal:false,calM:null};
+const S={rc:'equities',q:'',proxy:null,nc:null,view:'today',inst:'NQ',hz:'overnight',tab:'brief',date:null,cal:false,calM:null};
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const R=new Map();let ready=false,t0=Date.now(),demoBase=null,DT=[];
+let REG=[];const R=new Map();let ready=false,t0=Date.now(),demoBase=null,DT=[];
 const ET=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',...o}).format(d);
 const nowMs=()=>demoBase!=null?demoBase+(Date.now()-t0):Date.now();
 function etOffsetMs(local){ // wall-clock ET string (no tz) -> epoch ms
@@ -88,10 +97,47 @@ function init(d){
   DATA=d;DT=Object.keys(d.dates);
   d.reports.forEach(r=>{const k=r.i+'|'+r.h+'|'+r.d;(R.get(k)||R.set(k,[]).get(k)).push(r)});
   if(d.meta.demo_now){const m=d.meta.demo_now;demoBase=etOffsetMs(m.slice(0,19));}
-  const last=d.reports.map(r=>r.d).sort().pop();
-  S.date=/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)?location.hash.slice(1):(demoBase?new Date(demoBase).toISOString().slice(0,10):last);
+  const ds=d.reports.map(r=>r.d).sort(),today=ET(new Date(nowMs()),{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/(\d+)\/(\d+)\/(\d+)/,'$3-$1-$2'),last=ds.includes(today)?today:ds[ds.length-1];
+  S.date=/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)?location.hash.slice(1):last;
+  REG=(d.registry||[]).map(x=>({symbol:x[0],name:x[1],cls:x[2],proxy:x[3],relation:x[4],aliases:x[5]}));
   try{const t=localStorage.getItem('bf_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-  ready=true;render();setInterval(tick,30000)}
+  ready=true;renderSearch();render();setInterval(tick,30000)}
+
+const REL={same:'same underlying as {p}',tracks:'ETF that tracks the same market as {p}',inverse:'inverse of {p}: a bearish {p} call implies a bullish tilt here, and vice versa',leveraged:'leveraged exposure to {p}: same direction, larger moves',correlated:'correlated with {p}; indicative only, not calibrated for this instrument'};
+function resolveI(i){if(!i.proxy)return{...i,status:'not_covered',note:'Not covered yet. You can request coverage; the engine currently publishes ES, NQ, RTY and GC.'};
+ return{...i,status:ASSETS.includes(i.symbol)?'covered':i.relation==='correlated'?'indicative':'derived',note:REL[i.relation].replace(/\{p\}/g,i.proxy)}}
+function score(i,q){const s=i.symbol.toLowerCase(),n=i.name.toLowerCase();if(s===q)return 100;if(s.startsWith(q))return 80-s.length+q.length;if(i.aliases.includes(q))return 75;if(i.aliases.some(a=>a.startsWith(q)))return 65;
+ if(n.split(/[^a-z0-9&]+/).some(t=>t.startsWith(q)))return 55;if(q.length>=3&&(n.includes(q)||i.aliases.some(a=>a.includes(q))))return 40;return 0}
+function searchI(q){q=q.trim().toLowerCase().replace(/\s+/g,' ');if(!q)return[];return REG.map(i=>[score(i,q),i]).filter(t=>t[0]>0).sort((a,b)=>b[0]-a[0]||a[1].symbol.localeCompare(b[1].symbol)).slice(0,8).map(t=>resolveI(t[1]))}
+function renderSearch(){
+  const r=searchI(S.q);
+  $('#sb').innerHTML=`<div class="sb"><input id="q" type="search" role="combobox" aria-expanded="${r.length>0}" aria-controls="sl" aria-autocomplete="list" autocomplete="off" autocapitalize="characters" placeholder="Search ticker or asset" value="${esc(S.q)}">${r.length?'<ul class="sl" id="sl" role="listbox">'+r.map(x=>`<li><button role="option" data-pick="${esc(x.symbol)}"><span><b>${esc(x.symbol)}</b> <small>${esc(x.name)}</small></span><span class="st ${x.status}">${{covered:'covered',derived:'via '+x.proxy,indicative:'~ '+x.proxy,not_covered:'not covered'}[x.status]}</span></button></li>`).join('')+'</ul>':(S.q.trim()?'<ul class="sl" id="sl"><li><button disabled>No match. Try a ticker or name.</button></li></ul>':'')}</div>`;
+  const q=$('#q');if(S.focus){q.focus();q.setSelectionRange(S.q.length,S.q.length)}}
+function pick(sym){const x=resolveI(REG.find(i=>i.symbol===sym));S.q='';S.focus=false;S.cal=false;
+  if(x.status==='not_covered'){S.view='nc';S.nc=x;S.proxy=null}
+  else{S.view='asset';S.inst=x.proxy;S.proxy=x.status==='covered'?null:x;S.tab='brief'}
+  renderSearch();render()}
+async function requestCov(sym){let ok=false;try{const r=await fetch('/v1/coverage-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({symbol:sym})});ok=r.ok}catch(e){}
+  if(!ok){try{const a=JSON.parse(localStorage.getItem('bf_req')||'[]');if(!a.includes(sym))a.push(sym);localStorage.setItem('bf_req',JSON.stringify(a));ok=true}catch(e){}}
+  const b=$('#reqbtn');if(b){b.textContent=ok?'Requested ✓':'Could not save request';b.disabled=ok}}
+
+const RC=[['equities','Equities'],['rates','Rates'],['fx','FX'],['credit','Credit'],['commodities','Commodities'],['vol_liq','Vol & liquidity']];
+const LV=['STRONGLY BEARISH','BEARISH','NEUTRAL / CHOP','BULLISH','STRONGLY BULLISH'];
+function research(){
+  const R0=DATA.research;if(!R0)return'<section class="card"><div class="kick">Research</div><p class="main">No research store attached.</p></section>';
+  const r=R0.reports[S.rc],i=LV.indexOf(r.directional_bias),cls=i>2?'bullish':i<2?'bearish':'neutral',a=R0.audit;
+  const pills='<div class="seg" role="group" aria-label="Asset class">'+RC.map(x=>`<button class="pill" data-rc="${x[0]}" aria-pressed="${S.rc===x[0]}">${x[1]}</button>`).join('')+'</div>';
+  const chain=r.causal_chain.map(c=>`<div class="chain"><b>${esc(c.catalyst)}</b><span>${esc(c.mechanism)}</span><br>→ ${esc(c.repricing)}</div>`).join('')||'<p class="meta">No ingested evidence.</p>';
+  const ev=r.evidence.map(e=>`<div class="evi"><b>${esc(e.source)}</b><div>${esc(e.title)}</div><div class="meta">${esc(e.published)} · ${esc(e.mechanism.replace(/_/g,' '))} · <span class="stn ${e.stance}">${e.stance}</span></div></div>`).join('');
+  return pills+`<article class="card ${cls}" aria-label="${esc(r.directional_bias)}"><div class="kick">Research synthesis · ${esc(r.asset)}</div><div class="win">29-source ingestion · as of ${esc(r.asof)}</div>
+<div class="bias" style="font-size:30px" aria-label="${esc(r.directional_bias)}, conviction ${r.conviction}">${esc(r.directional_bias)}</div>
+<div class="mt ${cls}" role="img" aria-label="Bias meter">${LV.map((x,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="mtl"><span>Strong bear</span><span>Neutral</span><span>Strong bull</span></div>
+<div class="cv">Conviction ${r.conviction}/100 · ${esc(r.dominant_horizon)}</div><p class="main">${esc(r.thesis)}</p>
+<details open><summary><em>01</em>Causal chain</summary><div>${chain}</div></details>
+<details><summary><em>02</em>Evidence citation matrix</summary><div>${ev}</div></details>
+<details><summary><em>03</em>Falsification triggers</summary><div><ul>${r.falsification.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></details>
+<details><summary><em>04</em>Alerts &amp; source audit</summary><div><ul>${r.alerts.map(x=>'<li><span class="tag">'+esc(x.kind.replace(/_/g,' '))+'</span>'+esc(String(x.mech_id).replace(/_/g,' '))+'</li>').join('')||'<li>No alerts.</li>'}</ul><p class="meta">${a.all_sources_covered?'All 29 sources ingested':'Coverage gap in '+a.never_ingested.length+' sources'} · ${a.missed_drops.length} with missed drops · ${a.broken.length} broken pipelines · categories ${Object.entries(a.category_counts).map(x=>x.join(':')).join(' ')}</p></div></details>
+<p class="foot">Citations resolve only to ingested documents. Synthetic documents are labeled [SYNTHETIC]. Educational macro analysis; not investment advice.</p></article>`}
 function tick(){const c=$('#clk');if(c)c.textContent=clockText()}
 const clockText=()=>'New York time · '+ET(new Date(nowMs()),{hour:'numeric',minute:'2-digit'})+' '+ET(new Date(nowMs()),{timeZoneName:'short'}).split(' ').pop();
 const rep=(i,h,d)=>{if(h==='weekly'){const w=DATA.reports.filter(r=>r.i===i&&r.h==='weekly'&&r.ws.slice(0,10)<=d&&d<=r.we.slice(0,10));return w.length?w[w.length-1]:null}const v=R.get(i+'|'+h+'|'+d);return v?v[v.length-1]:null};
@@ -120,6 +166,7 @@ ${o?`<div class="out"><span class="g ${o.g}">${o.g.toUpperCase()}</span><span>${
 <details><summary><em>04</em>Key reasons</summary><div>${li(r.r,x=>'<li><span class="tag">'+esc(x[0])+'</span>'+esc(x[1])+'</li>')}</div></details>
 <details><summary><em>05</em>Events in this window</summary><div>${li(r.e,x=>'<li><b>'+esc(x[0])+'</b> · '+ftime(x[1])+' · '+esc(x[2])+' importance · consensus '+esc(x[3])+'</li>')}</div></details>
 <details><summary><em>06</em>Change since prior report</summary><div>${li(r.g,x=>'<li>'+esc(x)+'</li>')}</div></details>
+${r.hc?`<details><summary><em>07</em>Historical context</summary><div><p>${esc(r.hc.text)}</p><p class="meta">Stage: ${esc(r.hc.stage)} · fragility ${Math.round(r.hc.fragility*100)}/100 · ${esc((r.hc.refs||[]).join(' '))}</p></div></details>`:''}
 <p class="foot">Model ${esc(r.mv)} · report v${r.v} · hash ${esc(r.hs)} · data ${esc(r.dh)}${r.cap&&r.cap.length?' · caps: '+esc(r.cap.join(', ')):''}<br>Educational macro analysis; not investment advice. Futures involve substantial risk of loss; past performance is not indicative.</p></article>`}
 function calendar(){
   const [y,m]=S.calM.split('-').map(Number),first=new Date(Date.UTC(y,m-1,1)),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=first.getUTCDay();
@@ -148,8 +195,12 @@ function today(){
   return `<section class="card"><div class="kick">Today · latest bias by asset and horizon</div><p class="meta">Tap a cell to open the report. Calls are capped to Low/Medium until calibration data exists.</p>${h}</div></section>`}
 function render(){
   if(!ready)return;
-  const m=DATA.meta;let h=`<div class="top"><h1>${S.view==='today'?'Today':S.inst}<small>${S.view==='today'?'overview':(rep(S.inst,S.hz,S.date)||{c:''}).c}</small></h1><button class="ib" id="th" aria-label="Toggle theme">◐</button></div>${m.synthetic?'<div class="syn" role="note">SYNTHETIC DEMO DATA — layout reference only, not market information.</div>':''}`;
-  if(S.view==='today'){h+=today()}else{
+  const m=DATA.meta;$('#hd').innerHTML=`<div class="top"><h1>${S.view==='today'?'Today':S.view==='research'?'Research':S.view==='nc'?S.nc.symbol:S.proxy?S.proxy.symbol:S.inst}<small>${S.view==='today'?'overview':S.view==='research'?'29-source synthesis':S.view==='nc'?'not covered':S.proxy?'via '+S.proxy.proxy:(rep(S.inst,S.hz,S.date)||{c:''}).c}</small></h1><button class="ib" id="th" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>`;
+  let h=`${m.synthetic?'<div class="syn" role="note">SYNTHETIC DATA · layout reference, not market information</div>':''}`;
+  if(S.view==='nc'){const x=S.nc;h+=`<section class="card"><div class="kick">Not covered yet</div><div class="bias" style="font-size:30px">${esc(x.symbol)}</div><p class="main">${esc(x.name||'Unknown ticker')}${x.cls?' · '+esc(x.cls):''}</p><p class="meta">${esc(x.note)}</p><button class="ib" id="reqbtn" data-req="${esc(x.symbol)}">Request coverage</button><p class="foot">Coverage means a calibrated, point-in-time bias with a graded track record. Until then no call is shown, rather than an uncalibrated one.</p></section>`}
+  else if(S.view==='research'){h+=research()}
+  else if(S.view==='today'){h+=today()}else{
+    if(S.proxy)h+=`<div class="syn" role="note"><b>${esc(S.proxy.symbol)}</b> · ${S.proxy.status==='indicative'?'indicative proxy':'derived'} from ${esc(S.proxy.proxy)}: ${esc(S.proxy.note)}.${S.proxy.relation==='inverse'&&rep(S.inst,S.hz,S.date)?' <b>Current tilt for '+esc(S.proxy.symbol)+': '+({bullish:'Bearish',bearish:'Bullish'}[rep(S.inst,S.hz,S.date).b]||'Neutral')+'.</b>':''}</div>`;
     h+='<div class="seg" role="group" aria-label="Horizon">'+HZ.map(z=>`<button data-hz="${z[0]}" aria-pressed="${S.hz===z[0]}"><b>${z[1]}</b><span>${z[2]}</span></button>`).join('')+'</div>';
     h+=`<div class="tabs" role="tablist"><button role="tab" data-tab="brief" aria-selected="${S.tab==='brief'}">Brief</button><button role="tab" data-tab="track" aria-selected="${S.tab==='track'}">Track record</button></div>`;
     if(S.tab==='track'){h+=track()}else{
@@ -158,12 +209,14 @@ function render(){
       h+=`<span class="chip ${k}" role="status">${esc(c)}</span><div class="clock" id="clk">${clockText()}</div>`;
       h+=r?card(r):`<div class="card"><div class="kick">No report</div><p class="main">No report was published for ${S.inst} ${S.hz} on ${fdate(S.date)}. Weekends and exchange holidays carry no report; dates outside the data range are not in this demo.</p></div>`}}
   $('#app').innerHTML=h;
-  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a])).map(x=>`<button data-view="${x[0]}" ${((S.view==='today'&&x[0]==='today')||S.view===x[0])?'aria-current="page"':''}><b>${x[0]==='today'?'◫':x[1]}</b>${x[0]==='today'?'Today':'&nbsp;'}</button>`).join('');
+  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a]),[['research','Research']]).map(x=>`<button data-view="${x[0]}" ${(x[0]===(S.view==='asset'?S.inst:S.view))?'aria-current="page"':''}><b>${x[0]==='today'?'Today':x[0]==='research'?'Research':x[1]}</b><small>${({today:'overview',ES:'S&amp;P',NQ:'Nasdaq',RTY:'Russell',GC:'Gold',research:'29 sources'})[x[0]]}</small></button>`).join('');
   history.replaceState(null,'','#'+S.date)}
 function stepDate(n){const m=DATA.dates[S.inst+'|'+S.hz]||{},ks=Object.keys(m).sort();let i=ks.findIndex(x=>x>=S.date);if(i<0)i=ks.length;const j=n<0?(ks[i]===S.date?i-1:i-1):(ks[i]===S.date?i+1:i);if(ks[j])S.date=ks[j]}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.view){S.view=d.view==='today'?'today':'asset';if(d.view!=='today')S.inst=d.view;S.cal=false}
+  if(d.view){S.view=d.view==='today'?'today':d.view==='research'?'research':'asset';if(ASSETS.includes(d.view))S.inst=d.view;S.cal=false;S.proxy=null}
+  else if(d.rc){S.rc=d.rc}
+  else if(d.pick){pick(d.pick);return}else if(d.req){requestCov(d.req);return}
   else if(d.hz){S.hz=d.hz;S.cal=false}else if(d.tab)S.tab=d.tab;
   else if(d.step)stepDate(+d.step);else if(b.id==='db'){S.cal=!S.cal;S.calM=S.date.slice(0,7)}
   else if(d.m){const [y,m]=S.calM.split('-').map(Number),n=new Date(Date.UTC(y,m-1+(+d.m),1));S.calM=n.toISOString().slice(0,7)}
@@ -173,8 +226,10 @@ document.addEventListener('click',e=>{
   else if(b.id==='th'){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('bf_theme',t)}catch(x){}return}
   else return;
   render()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;S.focus=true;renderSearch()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Escape'){S.q='';renderSearch()}if(e.target.id==='q'&&e.key==='Enter'){const r=searchI(S.q);if(r[0])pick(r[0].symbol)}});
 addEventListener('hashchange',()=>{if(/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)&&location.hash.slice(1)!==S.date){S.date=location.hash.slice(1);render()}});
-if(DATA)init(DATA);else fetch('demo_data.json').then(r=>r.json()).then(init).catch(()=>fetch('/v1/overview').then(()=>{$('#app').textContent='Connect data: build demo_data.json or point the client at the API.'}).catch(()=>{$('#app').textContent='No data source found.'}));
+if(DATA)init(DATA);else fetch('/v1/bootstrap').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('demo_data.json').then(r=>r.json())).then(init).catch(()=>{$('#app').textContent='No data source found. Run: python -m biasfeed.serve'});
 </script>
 </body>
 </html>

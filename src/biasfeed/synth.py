@@ -22,6 +22,7 @@ START_PX = {"ES": 5000.0, "NQ": 17500.0, "RTY": 2000.0, "GC": 2300.0}
 VOL_BASE = {"ES": 16.0, "NQ": 20.0, "RTY": 21.0, "GC": 15.0}
 VOL_INDEX = {"ES": "VIX", "NQ": "VXN", "RTY": "RVX", "GC": "GVZ"}
 SHARE = {"overnight": 0.30, "gap": 0.05, "rth": 0.55, "evening": 0.10}
+FRAG_KEYS = ("credit_growth", "leverage", "valuation", "complacency", "speculative_finance", "rates_too_low", "liquidity_mismatch")
 QUADS = ("goldilocks", "reflation", "stagflation", "deflation_scare")
 EVENT_KIND = {"CPI": "infl", "PCE": "infl", "NFP": "growth", "ISM": "growth", "FOMC": "policy"}
 HIGH_IMPACT = {"CPI", "NFP", "FOMC", "PCE"}
@@ -37,6 +38,10 @@ LEVELS = {  # observable market levels derived from drivers (used as evidence nu
     "inflation_surprise": ("inflation surprise", 0.0, 1.0, "sigma"),
     "growth_surprise": ("growth surprise", 0.0, 1.0, "sigma"),
     "geopolitics_systemic": ("geopolitical risk index", 100.0, 10.0, "points"),
+    "policy_gap": ("rule versus market policy gap", 0.0, 25.0, "basis points"),
+    "fed_communication": ("Fed communication tone", 0.0, 1.0, "sigma"),
+    "consumer_strength": ("consumer health composite", 0.0, 1.0, "sigma"),
+    "research_signal": ("research synthesis signal", 0.0, 1.0, "sigma"),
 }
 
 
@@ -62,6 +67,7 @@ class DayState:
     vol: dict
     outage: bool
     headlines: list = field(default_factory=list)  # (Narrative, tag)
+    frag: dict = field(default_factory=dict)  # stylized fragility features (0..3)
 
 
 class SynthWorld:
@@ -124,6 +130,7 @@ class SynthWorld:
         z = {j: 0.0 for j in self.drivers}
         quad, corr, clarity = "goldilocks", 1, 0.8
         phi = 0.9
+        frag = {k: 1.0 for k in FRAG_KEYS}
         vol = dict(VOL_BASE)
         for d in self.days:
             if rng.random() > 0.97:
@@ -139,6 +146,8 @@ class SynthWorld:
                 shocks[EVENT_KIND[e.name]] += e.surprise_z
             for i in INSTR:
                 vol[i] = max(9.0, min(60.0, vol[i] + 0.1 * (VOL_BASE[i] - vol[i]) + rng.gauss(0, 0.6)))
+            for k in FRAG_KEYS:
+                frag[k] = max(0.0, min(3.0, frag[k] + 0.03 * (1.2 - frag[k]) + rng.gauss(0, 0.12)))
             heads = []
             if rng.random() < 0.25:
                 n = Narrative("headline", rng.random() < 0.5, rng.random() < 0.4, rng.random() < 0.6, rng.random() < 0.7, rng.random() < 0.5)
@@ -147,7 +156,7 @@ class SynthWorld:
             zz = dict(z)
             zz["geopolitics_systemic"] = (rng.uniform(1.0, 3.0) * rng.choice((1, 1, -1)) if ok else 0.0)
             self.state[d] = DayState(d, zz, shocks, list(evs), Regime(quad, corr, clarity), dict(vol),
-                                     rng.random() < 0.03, heads)
+                                     rng.random() < 0.03, heads, dict(frag))
 
     # ---------- betas / signal ----------
     def true_beta(self, inst: str, driver: str, regime: Regime) -> float:

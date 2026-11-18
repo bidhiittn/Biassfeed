@@ -59,6 +59,7 @@ class FeatureVector:
     event_density_high: bool = False  # FOMC/CPI/NFP in window and not yet printed at cutoff
     conflicting_event_ahead: bool = False
     major_data_at_0830: bool = False
+    fragility: float = 0.0  # [0,1] financial fragility (history.fragility_index); dampens bullish conviction only
 
 
 @dataclass
@@ -105,7 +106,7 @@ def inputs_hash(fv: FeatureVector, cfg: dict) -> str:
         "d": sorted((d.name, round(d.z, 9), d.observed_at.isoformat()) for d in fv.drivers),
         "r": [fv.regime.quadrant, fv.regime.stock_bond_corr_sign, fv.regime.clarity],
         "q": fv.data_quality,
-        "f": [fv.event_density_high, fv.conflicting_event_ahead, fv.major_data_at_0830],
+        "f": [fv.event_density_high, fv.conflicting_event_ahead, fv.major_data_at_0830, round(fv.fragility, 6)],
         "v": cfg["engine_version"],
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -160,11 +161,16 @@ def run_engine(
         sref = cfg["s_ref"][h] if isinstance(cfg["s_ref"], dict) else cfg["s_ref"]
         strength = abs(s) / sref
     damp = 0.5 if fv.event_density_high else 1.0
-    score = 100.0 * max(0.0, min(1.0, strength * agree * fv.regime.clarity * damp * fv.data_quality))
+    frag_damp = 1.0
+    if direction == "bullish" and fv.fragility > 0.6:  # bubbles are poor timing tools: dampen conviction, never flip direction
+        frag_damp = 1.0 - 0.3 * min(1.0, (fv.fragility - 0.6) / 0.4)
+    score = 100.0 * max(0.0, min(1.0, strength * agree * fv.regime.clarity * damp * frag_damp * fv.data_quality))
     label = label_for(score, cfg)
     raw_label = label
 
     caps: list[str] = []
+    if frag_damp < 1.0:
+        caps.append("fragility_dampener")
 
     def cap(to: str, why: str) -> None:
         nonlocal label

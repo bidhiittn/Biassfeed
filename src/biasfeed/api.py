@@ -4,19 +4,23 @@ from __future__ import annotations
 import hashlib
 import json
 import mimetypes
+import threading
 from pathlib import Path
 from urllib.parse import parse_qs
 
 from . import evaluation as EV
+from . import instruments
 from .cmecal import SessionCalendar
+from .export import build_payload
 from .ledger import Ledger
 from .store import ReportStore
 
 WEB = Path(__file__).resolve().parents[2] / "web"
 
 
-def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None):
+def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None, meta: dict | None = None, research_db=None):
     cal = cal or SessionCalendar()
+    lock = threading.Lock()  # one shared SQLite connection per store: serialize request handling
 
     def reports(q):
         rows = store.db.execute(
@@ -24,7 +28,36 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
             "AND json_extract(content_json,'$.trade_date')=? ORDER BY seq", (q["instrument"], q["horizon"], q["date"])).fetchall()
         return [json.loads(r[0]) for r in rows]
 
-    def route(path: str, q: dict):
+    def route(path: str, q: dict, method: str = "GET", body: bytes = b""):
+        import datetime as dt
+        if path == "/v1/bootstrap":
+            return 200, build_payload(store, ledger, dt.datetime.now(dt.timezone.utc), meta=meta, research_db=research_db)
+        if path in ("/v1/research", "/v1/research/audit"):
+            if research_db is None:
+                return 404, {"error": "no research store attached"}
+            from .export import ASSET_NAMES, research_block
+            blk = research_block(research_db, dt.datetime.now(dt.timezone.utc))
+            if path.endswith("audit"):
+                return 200, blk["audit"]
+            ac = q.get("asset_class")
+            if ac not in ASSET_NAMES:
+                return 400, {"error": "asset_class must be one of " + ",".join(ASSET_NAMES)}
+            return 200, blk["reports"][ac]
+        if path == "/v1/search":
+            return 200, {"query": q.get("q", ""), "results": instruments.search(q.get("q", ""))}
+        if path == "/v1/coverage-requests":
+            if method == "POST":
+                import re
+                try:
+                    sym = str(json.loads(body or b"{}").get("symbol", "")).strip().upper()
+                except ValueError:
+                    return 400, {"error": "invalid JSON"}
+                if not re.fullmatch(r"[A-Z0-9.=^-]{1,12}", sym):
+                    return 400, {"error": "invalid symbol"}
+                r = instruments.resolve(sym)
+                n = ledger.request_coverage(sym, r["status"], dt.datetime.now(dt.timezone.utc).isoformat())
+                return 200, {"symbol": sym, "status": r["status"], "requests": n}
+            return 200, ledger.coverage_requests()
         if path == "/v1/health":
             n = store.db.execute("SELECT COUNT(*) FROM report").fetchone()[0]
             return 200, {"status": "ok", "reports": n, "chain_ok": store.verify_chain(), "kill_switch": ledger.flag("kill_switch") == "1"}
@@ -38,8 +71,6 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
         if path == "/v1/data/health":
             if data_db is None:
                 return 404, {"error": "no data store attached"}
-            import datetime as dt
-
             from .ingest import data_quality, health
             h = health(data_db, dt.datetime.now(dt.timezone.utc))
             logs = [dict(zip(("source", "ts", "ok", "n_rows", "error"), r)) for r in
@@ -52,7 +83,6 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
                 (q.get("instrument", "NQ"), q.get("horizon", "overnight"))).fetchall()
             return 200, {d: b for d, b in rows}
         if path == "/v1/calendar":
-            import datetime as dt
             d = dt.date.fromisoformat(q["date"])
             i = cal.info(d)
             return 200, {"date": q["date"], "is_open": i.is_open, "early_close": i.early_close.isoformat() if i.early_close else None,
@@ -80,7 +110,10 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
         q = {k: v[0] for k, v in parse_qs(environ.get("QUERY_STRING", "")).items()}
         if path.startswith("/v1/"):
             try:
-                code, body = route(path, q)
+                length = int(environ.get("CONTENT_LENGTH") or 0)
+                raw = environ["wsgi.input"].read(min(length, 4096)) if length and "wsgi.input" in environ else b""
+                with lock:
+                    code, body = route(path, q, environ.get("REQUEST_METHOD", "GET"), raw)
             except Exception as ex:  # never leak internals
                 code, body = 500, {"error": type(ex).__name__}
             data = json.dumps(body, default=str, separators=(",", ":")).encode()

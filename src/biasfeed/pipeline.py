@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import uuid
 
-from . import contracts, grading, validators
+from . import contracts, grading, history, validators
 from . import windows as W
 from .analog import Analogs
 from .calibration import Isotonic
@@ -26,7 +26,7 @@ def _at(d: dt.date, h: int, m: int = 0) -> dt.datetime:
 
 class Pipeline:
     def __init__(self, world, store: ReportStore | None = None, ledger: Ledger | None = None, narrator=None,
-                 cfg: dict | None = None, model_id: str = "champion", shadow: bool = False, fallback=None, analyst=None):
+                 cfg: dict | None = None, model_id: str = "champion", shadow: bool = False, fallback=None, analyst=None, kb=None):
         self.w, self.cal = world, world.cal
         self.cfg = cfg or world.cfg
         self.store = store or ReportStore()
@@ -34,6 +34,7 @@ class Pipeline:
         self.narr = narrator or TemplateNarrative()
         self.fallback = fallback or TemplateNarrative()
         self.model_id, self.shadow = model_id, int(shadow)
+        self.kb = kb  # optional sqlite connection from kb.connect(): retrieval of doctrine chunks (paraphrase-only)
         self.analyst = analyst  # optional AnalysisService: adversarial counter-case + post-mortems
         self.analogs = Analogs(world)
         self._cal: dict = {}
@@ -64,7 +65,8 @@ class Pipeline:
         drivers, zmap = self.w.drivers_for(horizon, ref, cutoff, with_shocks=with_shocks, rng_key=version)
         dens, conflict, d0830 = self._flags(horizon, d, version, w)
         st = self.w.state[ref]
-        fv = FeatureVector(inst, horizon, cutoff, drivers, st.regime, 0.5 if st.outage else 1.0, dens, conflict, d0830)
+        fi = history.fragility_index(st.frag)["index"] if getattr(st, "frag", None) else 0.0
+        fv = FeatureVector(inst, horizon, cutoff, drivers, st.regime, 0.5 if st.outage else 1.0, dens, conflict, d0830, fi)
         return fv, zmap, ref
 
     # ---------- calibration ----------
@@ -92,7 +94,19 @@ class Pipeline:
         an = self.analogs.forward_stats(inst, ref)
         st = self.w.state[ref]
         disc = [h for h in st.headlines if h[1] == "false_alarm"]
-        return {"instrument": inst, "horizon": w.horizon, "bias": res.direction, "conviction_label": res.conviction_label,
+        hist_ctx = None
+        if getattr(st, "frag", None):
+            fi = history.fragility_index(st.frag)
+            stage = history.classify_stage(fi["index"], st.frag.get("speculative_finance", 0.0), 0.0, "stress" if st.outage else "normal")
+            hist_ctx = history.history_context(st.frag, stage)
+        doctrine = []
+        if self.kb is not None:
+            from . import kb as KB
+            top = [LEVELS[i["driver"]][0] for i in sorted(items, key=lambda x: -abs(x["contribution"]))[:2]]
+            q = " ".join(top) + " " + fv.regime.quadrant.replace("_", " ")
+            rows = KB.retrieve(self.kb, q, 5) or KB.retrieve(self.kb, "monetary policy financial conditions credit liquidity", 5)
+            doctrine = [{"ref": c["ref"], "text": c["text"]} for c in rows]
+        return {"history": hist_ctx, "doctrine": doctrine, "instrument": inst, "horizon": w.horizon, "bias": res.direction, "conviction_label": res.conviction_label,
                 "composite": res.composite, "caps": res.caps_applied, "regime": fv.regime.quadrant,
                 "event_density_high": fv.event_density_high, "driver_items": items, "evidence_items": items, "numbers": nums,
                 "discounted": bool(disc), "analogs": an, "prior": prev, "data_health": "degraded" if fv.data_quality <= 0.6 else "ok"}
@@ -126,6 +140,7 @@ class Pipeline:
             "why_this_window": narr["why_this_window"], "change_since_prior": change,
             "considered_and_discounted": ["geopolitical headline classed as false alarm"] if packet["discounted"] else [],
             "model": {"engine": res.engine_version, "narrative": getattr(self.narr, "version", "n/a"), "data_health": packet["data_health"]},
+            "history_context": packet.get("history"), "doctrine_refs": [d["ref"] for d in packet.get("doctrine", [])],
             "caps_applied": res.caps_applied, "inputs_hash": res.inputs_hash, "narrative_degraded": degraded,
             "validators": [f.rule for f in fails], "operator_adjusted": False, "synthetic": True, "disclaimer": DISCLAIMER,
         }

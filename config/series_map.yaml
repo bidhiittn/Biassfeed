@@ -12,3 +12,7 @@ drivers:
   liquidity:                {source: unavailable, note: "needs H.4.1 reserves + RRP - TGA connector"}
   revisions:                {source: unavailable, note: "needs I/B/E/S-class estimates"}
   geopolitics_systemic:     {source: events_triage}
+  policy_gap:               {source: computed, note: "fed.rule_rates vs futures-implied path; needs inflation, output gap and FF/SOFR futures snapshots"}
+  fed_communication:        {source: computed, note: "fed.diff_statements over FOMC statements/minutes/speeches, role-weighted"}
+  consumer_strength:        {source: computed, note: "consumer.consumer_health; FRED UMCSENT, PCEC96, RSAFS control group, PSAVERT, DSPIC96, ICSA, DRCCLACBS, MICH, wages"}
+  research_signal:          {source: computed, note: "research.research_signal over the 29-source registry (config/mechanisms.yaml)"}

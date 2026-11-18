@@ -32,9 +32,13 @@ PH = {
     "inflation_surprise": ("a hot inflation surprise", "a soft inflation surprise"),
     "growth_surprise": ("a strong growth surprise", "a weak growth surprise"),
     "geopolitics_systemic": ("a systemic geopolitical shock", "easing geopolitical stress"),
+    "policy_gap": ("a market priced too dovishly against policy rules", "a market priced too hawkishly against policy rules"),
+    "fed_communication": ("a more hawkish Fed message", "a more dovish Fed message"),
+    "consumer_strength": ("firmer consumer data", "softer consumer data"),
+    "research_signal": ("a constructive research consensus", "a cautious research consensus"),
 }
 PILLAR_TAG = {"P1": "policy", "P2": "rates", "P3": "inflation", "P4": "growth", "P5": "liquidity", "P6": "credit",
-              "P7": "dollar", "P8": "earnings", "P9": "positioning", "P10": "geopolitics"}
+              "P7": "dollar", "P8": "earnings", "P9": "positioning", "P10": "geopolitics", "P11": "research"}
 WHY = {
     "overnight": "This window spans the Asia and London sessions into the 08:30 data, when rates and dollar moves carry most of the information.",
     "rth": "The cash session follows the 08:30 prints, so surprises against consensus and the first rates reaction carry most of the information.",
@@ -49,6 +53,7 @@ REASON = {
     "conflicting_event_ahead": "a policy event sits ahead inside the window",
     "neutral_max_medium": "the composite sits inside the neutral zone",
     "kill_switch": "the operator has locked high conviction",
+    "fragility_dampener": "financial fragility is elevated and bubbles are poor timing tools",
     "adversarial_counter": "the strongest opposing case carries comparable weight",
 }
 
@@ -60,7 +65,11 @@ def _cap(s: str) -> str:
 def _clause(item: dict) -> str:
     ph = PH[item["driver"]][0 if item["z"] >= 0 else 1]
     num = item["numbers"][0]
-    return f"{ph} ({item['level_name']} {num} {item['unit']})" if item["unit"] != "sigma" else f"{ph} ({num} sigma)"
+    if item["unit"] == "sigma":
+        return f"{ph} ({num} sigma)"
+    last = item["level_name"].split()[-1].lower()
+    name = "" if last in ph.lower() else item["level_name"] + " "  # avoid repeating "term premium (term premium 0.55 percent)"
+    return f"{ph} ({name}{num} {item['unit']})"
 
 
 class TemplateNarrative:
