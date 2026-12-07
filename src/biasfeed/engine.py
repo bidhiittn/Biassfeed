@@ -60,6 +60,8 @@ class FeatureVector:
     conflicting_event_ahead: bool = False
     major_data_at_0830: bool = False
     fragility: float = 0.0  # [0,1] financial fragility (history.fragility_index); dampens bullish conviction only
+    confirmation: float = 1.0  # cross-asset conviction multiplier in [0.8, 1.0] (crossasset.conviction_multiplier)
+    crowding: float = 1.0  # positioning dampener, 0.8 at COT extremes (positioning.cot_dampener)
 
 
 @dataclass
@@ -109,6 +111,8 @@ def inputs_hash(fv: FeatureVector, cfg: dict) -> str:
         "f": [fv.event_density_high, fv.conflicting_event_ahead, fv.major_data_at_0830, round(fv.fragility, 6)],
         "v": cfg["engine_version"],
     }
+    if fv.confirmation != 1.0 or fv.crowding != 1.0:  # keep legacy hashes stable when unused
+        payload["x"] = [round(fv.confirmation, 6), round(fv.crowding, 6)]
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
@@ -164,7 +168,7 @@ def run_engine(
     frag_damp = 1.0
     if direction == "bullish" and fv.fragility > 0.6:  # bubbles are poor timing tools: dampen conviction, never flip direction
         frag_damp = 1.0 - 0.3 * min(1.0, (fv.fragility - 0.6) / 0.4)
-    score = 100.0 * max(0.0, min(1.0, strength * agree * fv.regime.clarity * damp * frag_damp * fv.data_quality))
+    score = 100.0 * max(0.0, min(1.0, strength * agree * fv.regime.clarity * damp * frag_damp * fv.confirmation * fv.crowding * fv.data_quality))
     label = label_for(score, cfg)
     raw_label = label
 
@@ -178,6 +182,10 @@ def run_engine(
             label = to
         caps.append(why)
 
+    if direction != "neutral" and fv.confirmation < 0.9:
+        cap("medium", "cross_asset_divergence")
+    if direction != "neutral" and fv.crowding < 1.0:
+        cap("medium", "crowded_positioning")
     if direction == "neutral":
         cap(cfg["caps"]["neutral_max_label"], "neutral_max_medium")
     if fv.conflicting_event_ahead:
