@@ -39,3 +39,6 @@ In GitHub Codespaces the `.devcontainer` starts the server automatically and ope
 
 ## The one-paragraph state of the product
 BiasFeed publishes dated, immutable, hash-chained macro bias reports (Bullish/Bearish/Neutral + conviction + evidence) for ES, NQ, RTY, GC across four horizons (Overnight, RTH, Daily, Weekly). A deterministic engine decides direction and conviction; an LLM may only write text, validated against an evidence packet. Everything downstream of data ingestion is built and tested **on synthetic data** (clearly labeled). Real data connectors exist but have never run against live endpoints. Moving off synthetic data is the main remaining job (see `08_...` for the free API list).
+
+
+> Update: see `12_RESUME_SESSION_STATUS.md` for the current state (T1-T11, macro_core and the map renderer are rebuilt and pushed).

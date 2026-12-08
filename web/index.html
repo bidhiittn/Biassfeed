@@ -71,6 +71,7 @@ nav.bar2 button[aria-current=page]{background:var(--chip);color:var(--acc);font-
 .evi{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.evi:last-child{border:0}.tw{overflow-x:auto}.tw table{min-width:520px;font-size:12px}.stn{font-size:11px;padding:1px 6px;border-radius:6px}.stn.supports{background:var(--bullbg);color:var(--bull)}.stn.contradicts{background:var(--bearbg);color:var(--bear)}
 .pill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card);font-size:13px}.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav.bar2 a.navlink{flex:1;padding:8px 2px;border-radius:12px;color:var(--mut);font-size:12px;text-align:center;text-decoration:none}nav.bar2 a.navlink b{display:block;font-size:14px}nav.bar2 a.navlink small{display:block;font-size:10px;font-weight:500;opacity:.8}
 </style>
 </head>
 <body>
@@ -212,7 +213,7 @@ function render(){
       h+=`<span class="chip ${k}" role="status">${esc(c)}</span><div class="clock" id="clk">${clockText()}</div>`;
       h+=r?card(r):`<div class="card"><div class="kick">No report</div><p class="main">No report was published for ${S.inst} ${S.hz} on ${fdate(S.date)}. Weekends and exchange holidays carry no report; dates outside the data range are not in this demo.</p></div>`}}
   $('#app').innerHTML=h;
-  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a]),[['research','Research']]).map(x=>`<button data-view="${x[0]}" ${(x[0]===(S.view==='asset'?S.inst:S.view))?'aria-current="page"':''}><b>${x[0]==='today'?'Today':x[0]==='research'?'Research':x[1]}</b><small>${({today:'overview',ES:'S&amp;P',NQ:'Nasdaq',RTY:'Russell',GC:'Gold',research:'29 sources'})[x[0]]}</small></button>`).join('');
+  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a]),[['research','Research']]).map(x=>`<button data-view="${x[0]}" ${(x[0]===(S.view==='asset'?S.inst:S.view))?'aria-current="page"':''}><b>${x[0]==='today'?'Today':x[0]==='research'?'Research':x[1]}</b><small>${({today:'overview',ES:'S&amp;P',NQ:'Nasdaq',RTY:'Russell',GC:'Gold',research:'29 sources'})[x[0]]}</small></button>`).join('')+'<a class="navlink" href="map.html"><b>Map</b><small>macro</small></a>';
   history.replaceState(null,'','#'+S.date)}
 function stepDate(n){const m=DATA.dates[S.inst+'|'+S.hz]||{},ks=Object.keys(m).sort();let i=ks.findIndex(x=>x>=S.date);if(i<0)i=ks.length;const j=n<0?(ks[i]===S.date?i-1:i-1):(ks[i]===S.date?i+1:i);if(ks[j])S.date=ks[j]}
 document.addEventListener('click',e=>{

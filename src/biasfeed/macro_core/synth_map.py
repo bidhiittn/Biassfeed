@@ -51,7 +51,7 @@ def build_events(now: dt.datetime, seed: int = 7) -> list[MacroEvent]:
             eid = f"syn{n:03d}"
             out.append(MacroEvent(
                 id=eid, family=fam, title=f"{TAG}{primary[-1]} {title}", iso3_primary=primary, iso3_affected=affected,
-                t_event=now - dt.timedelta(hours=age_h), magnitude=round(rng.uniform(0.15, 0.95), 3),
+                t_event=now - dt.timedelta(hours=age_h), magnitude=round(0.12 + 0.83 * rng.random() ** 2, 3),
                 direction=0.0 if future else rng.choice((-1.0, -0.5, 0.5, 1.0)), confidence=round(rng.uniform(0.6, 1.0), 2),
                 channel=ch, subfamily=sub, scheduled=future or fam is Family.ECON_DATA,
                 structural=sub in ("sanctions", "tariff"), synthetic=True,

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="dark"><title>Macro Map · BiasFeed</title>
+<style>
+:root{--bg:#04040c;--fg:#e8e6f5;--mut:#8b89a3;--line:#262438;--card:#0e0d1c;--acc:#8b5cf6;--bull:#34d399;--bear:#f87171;
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+ font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(var(--sat) + 8px) 10px 8px;display:flex;gap:8px;align-items:center;
+ background:linear-gradient(#04040ce6,#04040c00);pointer-events:none}
+#top>*{pointer-events:auto}#top h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
+.chip{border:1px solid var(--line);background:#0e0d1ccc;border-radius:999px;padding:4px 10px;font-size:11.5px;color:var(--mut);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}.chip.syn{color:#fbbf24;border-color:#5b4510;flex:0 0 auto}
+#bell{position:relative;border:1px solid var(--line);background:#0e0d1ccc;color:var(--fg);border-radius:999px;width:34px;height:34px;font-size:15px}
+#bell b{position:absolute;top:-4px;right:-4px;background:var(--bear);color:#fff;border-radius:9px;font-size:10px;padding:1px 5px;display:none}
+#banner{position:absolute;left:10px;right:10px;top:calc(var(--sat) + 50px);background:#3a1214ee;border:1px solid #7f1d1d;border-radius:10px;
+ padding:6px 10px;font-size:12px;display:none}
+#legend{position:absolute;left:10px;bottom:calc(var(--sab) + 70px);right:10px;display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--mut);pointer-events:none}
+#ramp{flex:0 0 120px;height:8px;border-radius:4px}
+#tabs{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;padding:6px 8px calc(var(--sab) + 6px);background:#07061299;backdrop-filter:blur(10px);
+ border-top:1px solid var(--line)}
+#tabs button{flex:1;border:0;background:transparent;color:var(--mut);padding:8px 2px;border-radius:12px;font-size:11.5px;min-height:44px}
+#tabs button b{display:block;font-size:13px;color:var(--fg);font-weight:600}#tabs button[aria-pressed=true]{background:#1a1830;color:var(--fg)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+ transform:translateY(105%);transition:transform .22s ease;display:flex;flex-direction:column;z-index:5;padding-bottom:var(--sab)}
+.sheet.open{transform:none}.sheet .hd{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}.sheet .hd h2{flex:1;margin:0;font-size:15px}
+.sheet .bd{overflow:auto;padding:0 14px 14px;-webkit-overflow-scrolling:touch}.x{border:0;background:#1a1830;color:var(--fg);border-radius:50%;width:30px;height:30px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);background:#12112a;color:var(--fg);border-radius:999px;padding:9px 14px;font-size:13px;min-height:40px}
+.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mut{color:var(--mut)}.sm{font-size:12px}.cols{display:flex;gap:10px;height:52vh}.c1{flex:0 0 118px;display:flex;flex-direction:column;gap:6px}
+.c2{flex:1;min-width:0;display:flex;flex-direction:column}.mk{border:1px solid var(--line);border-radius:12px;padding:10px;background:#12112a;color:var(--fg);text-align:left;
+ display:flex;align-items:center;gap:8px;font-size:13px}.mk[aria-pressed=true]{border-color:var(--acc)}.mk i{margin-left:auto;font-style:normal;background:var(--acc);border-radius:9px;
+ padding:0 6px;font-size:11px;min-width:18px;text-align:center}.mk i:empty,.mk i.z{display:none}
+.srch{width:100%;border:1px solid var(--line);background:#12112a;color:var(--fg);border-radius:10px;padding:9px 10px;font-size:14px;margin-bottom:6px}
+#vl{position:relative;overflow:auto;flex:1;-webkit-overflow-scrolling:touch}#vl .sp{position:relative}
+.vr{position:absolute;left:0;right:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 4px;border-bottom:1px solid #1b1a2e}
+.vr .lg{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#0b0b14}
+.vr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vr .tk{color:var(--mut);font-size:11px}.vr input{width:20px;height:20px}
+.gh{position:absolute;left:0;right:0;height:44px;display:flex;align-items:center;padding:0 4px;font-size:11px;letter-spacing:.8px;color:var(--mut);background:#0e0d1c}
+#panel .bar{height:8px;border-radius:4px;background:#1a1830;overflow:hidden;margin:6px 0}#panel .bar i{display:block;height:100%;background:linear-gradient(90deg,#5b21b6,#c4b5fd)}
+.dc{display:inline-block;border-radius:8px;padding:1px 8px;font-size:11.5px}.dc.tailwind{background:#06382a;color:var(--bull)}.dc.headwind{background:#3a1214;color:var(--bear)}.dc.mixed{background:#24223a;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:8px 0}summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mut)}details[open] summary::after{content:"–"}details ul{margin:6px 0 0;padding-left:16px}
+.badge{font-size:10.5px;border:1px solid var(--line);border-radius:8px;padding:1px 7px;color:var(--mut)}.badge.syn{color:#fbbf24;border-color:#5b4510}
+#toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000b;border-radius:10px;padding:8px 12px;font-size:12px;display:none}
+</style></head>
+<body><div id="app">
+<canvas id="cv" aria-label="World map of macro impact salience"></canvas>
+<div id="top"><h1>Macro Map</h1><div class="chip" id="chip">Loading…</div><div class="chip syn">SYNTHETIC</div>
+<button id="bell" aria-label="Notices">🔔<b id="nbadge"></b></button></div>
+<div id="banner"></div>
+<div id="legend"><span>0</span><div id="ramp"></div><span>100 impact salience · not a price forecast</span></div>
+<nav id="tabs"><button data-s="assets"><b id="t-assets">Assets</b>selection</button><button data-s="horizon"><b id="t-horizon">Daily</b>horizon</button>
+<button data-s="lens"><b id="t-lens">All-Macro</b>lens</button><button data-s="theme"><b id="t-theme">Auto</b>theme</button><button data-s="view"><b id="t-view">Robinson</b>view</button></nav>
+<section class="sheet" id="sheet" role="dialog" aria-modal="false"><div class="hd"><h2 id="sh-t"></h2><button class="x" id="sh-x" aria-label="Close">✕</button></div><div class="bd" id="sh-b"></div></section>
+<section class="sheet" id="panel" role="dialog" style="max-height:58%"><div class="hd"><h2 id="p-t"></h2><button class="x" id="p-x" aria-label="Close">✕</button></div><div class="bd" id="p-b"></div></section>
+<div id="toast"></div></div>
+<script src="map.js"></script></body></html>

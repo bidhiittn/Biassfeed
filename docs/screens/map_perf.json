@@ -1,0 +1,17 @@
+{
+ "tap_hit": "USA",
+ "raf_interval_ms": {
+  "n": 93,
+  "median": 16.7,
+  "p95": 16.7,
+  "max": 16.8
+ },
+ "draw_ms": {
+  "n": 93,
+  "median": 0.4,
+  "p95": 0.5,
+  "max": 5.1
+ },
+ "frames_over_33ms": 0,
+ "console_errors": []
+}
