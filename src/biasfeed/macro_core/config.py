@@ -18,6 +18,7 @@ class MapConfig:
     half_lives: dict
     R: dict
     lenses: dict
+    regimes: dict
     universe: dict[str, Instrument]
     countries: dict[str, dict]
     edges: list[dict]
@@ -47,6 +48,6 @@ def load_map_config(path: str | Path = DEFAULT_DIR) -> MapConfig:
                   for t in coef["default_basket"]]
     return MapConfig(
         coef=coef, horizons=y("horizons.yaml"), half_lives=y("half_lives.yaml"), R=y("transmission_matrix.yaml")["R"],
-        lenses=y("lenses.yaml"), universe=insts,
+        lenses=y("lenses.yaml"), regimes=y("regimes.yaml"), universe=insts,
         countries={c["iso3"]: c for c in json.loads((p / "countries.json").read_text())["countries"]},
         edges=y("graph_seed.yaml")["edges"], basket=basket_ids, dir=p)

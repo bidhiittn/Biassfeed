@@ -267,6 +267,30 @@ def build_misc() -> None:
         "Geopolitical": {"families": ["Geopolitical"], "default_theme": "A"},
         "Geoeconomic": {"families": ["Geoeconomic"], "default_theme": "B"},
         "Cyber": {"families": ["Cyber"], "default_theme": "A"}})
+    # 6 axes banded on z-like values (low < lo, high > hi); 16 first-match rules. Priors, not estimates.
+    band = lambda lo, hi: {"low": lo, "high": hi}  # noqa: E731
+    dump("regimes.yaml", {
+        "label": LABEL,
+        "axes": {"growth": band(-0.5, 0.5), "inflation": band(-0.5, 0.5), "policy": band(-0.5, 0.5),
+                 "liquidity": band(-0.5, 0.5), "credit": band(-0.5, 0.5), "geopolitics": band(-0.5, 0.5)},
+        "min_known_axes": 4,
+        "rules": [
+            {"name": "Systemic Stress", "when": {"credit": ["high"], "liquidity": ["low"]}},
+            {"name": "Liquidity Crunch", "when": {"liquidity": ["low"], "policy": ["high"]}},
+            {"name": "Geopolitical Shock", "when": {"geopolitics": ["high"]}},
+            {"name": "Stagflation", "when": {"growth": ["low"], "inflation": ["high"]}},
+            {"name": "Overheating", "when": {"growth": ["high"], "inflation": ["high"], "policy": ["high"]}},
+            {"name": "Hawkish Tightening", "when": {"policy": ["high"], "inflation": ["high"]}},
+            {"name": "Policy Pivot Easing", "when": {"policy": ["low"], "growth": ["low"]}},
+            {"name": "Deflation Scare", "when": {"growth": ["low"], "inflation": ["low"]}},
+            {"name": "Credit Squeeze", "when": {"credit": ["high"]}},
+            {"name": "Goldilocks", "when": {"growth": ["high"], "inflation": ["low", "mid"]}},
+            {"name": "Reflation", "when": {"growth": ["mid", "high"], "inflation": ["high"]}},
+            {"name": "Liquidity Flush", "when": {"liquidity": ["high"], "policy": ["low"]}},
+            {"name": "Soft Landing", "when": {"growth": ["mid"], "inflation": ["low"], "policy": ["mid", "high"]}},
+            {"name": "Slowdown", "when": {"growth": ["low"]}},
+            {"name": "Disinflation", "when": {"inflation": ["low"]}},
+            {"name": "Neutral / Transition", "when": {}}]})
 
 
 if __name__ == "__main__":

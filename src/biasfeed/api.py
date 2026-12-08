@@ -18,8 +18,9 @@ from .store import ReportStore
 WEB = Path(__file__).resolve().parents[2] / "web"
 
 
-def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None, meta: dict | None = None, research_db=None):
+def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None, meta: dict | None = None, research_db=None, map_service=None):
     cal = cal or SessionCalendar()
+    msvc = [map_service]  # built lazily on the first /v1/map request when not injected
     lock = threading.Lock()  # one shared SQLite connection per store: serialize request handling
 
     def reports(q):
@@ -30,6 +31,32 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
 
     def route(path: str, q: dict, method: str = "GET", body: bytes = b""):
         import datetime as dt
+        if path.startswith("/v1/map/"):
+            from .macro_core.service import MapService
+            if msvc[0] is None:
+                msvc[0] = MapService()
+            m = msvc[0]
+            csv = lambda k: [x for x in q.get(k, "").split(",") if x] or None  # noqa: E731
+            sel = dict(markets=csv("markets"), tickers=csv("tickers"), horizon=q.get("horizon", "Daily"), lens=q.get("lens", "AllMacro"),
+                       asof=dt.datetime.fromisoformat(q["asof"]) if q.get("asof") else None)
+            try:
+                if path == "/v1/map/bootstrap":
+                    return 200, m.bootstrap()
+                if path == "/v1/map/scores":
+                    return 200, m.scores(**sel)
+                if path == "/v1/map/country":
+                    if not q.get("iso3"):
+                        return 400, {"error": "iso3 is required"}
+                    return 200, m.country(q["iso3"], **sel)
+                if path == "/v1/map/notices":
+                    return 200, m.notices(q.get("category"), int(q.get("min_severity", 1)))
+                if path == "/v1/map/regime":
+                    return 200, m.regime()
+            except KeyError as ex:
+                return 404, {"error": f"unknown {ex.args[0]}"}
+            except ValueError as ex:  # bad horizon / lens / datetime
+                return 400, {"error": str(ex)[:120]}
+            return 404, {"error": "not found"}
         if path == "/v1/bootstrap":
             return 200, build_payload(store, ledger, dt.datetime.now(dt.timezone.utc), meta=meta, research_db=research_db)
         if path in ("/v1/research", "/v1/research/audit"):
