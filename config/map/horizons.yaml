@@ -1,0 +1,16 @@
+Overnight:
+  lookback_h: 12
+  forward_h: 14
+  forward_weight: 0.8
+RTH:
+  lookback_h: 6
+  forward_h: 7
+  forward_weight: 1.0
+Daily:
+  lookback_h: 24
+  forward_h: 24
+  forward_weight: 0.8
+Weekly:
+  lookback_h: 72
+  forward_h: 120
+  forward_weight: 0.9

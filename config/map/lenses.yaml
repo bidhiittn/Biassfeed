@@ -1,0 +1,35 @@
+AllMacro:
+  families: all
+  default_theme: C
+MonetaryLiquidity:
+  families:
+  - Monetary
+  - RatesCredit
+  default_theme: A
+RealEconomy:
+  families:
+  - EconData
+  - Fundamental
+  default_theme: C
+EnergyCommodities:
+  families:
+  - Fundamental
+  - Geopolitical
+  - Geoeconomic
+  channels:
+  - Commodity
+  - SupplyChain
+  - Sanctions
+  default_theme: B
+Geopolitical:
+  families:
+  - Geopolitical
+  default_theme: A
+Geoeconomic:
+  families:
+  - Geoeconomic
+  default_theme: B
+Cyber:
+  families:
+  - Cyber
+  default_theme: A

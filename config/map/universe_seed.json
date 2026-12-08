@@ -1,0 +1,5121 @@
+{
+ "label": "prior_v0",
+ "note": "exposures are analyst priors, not measured data; liquidity_score is rank-based placeholder",
+ "default_basket": [
+  "ES",
+  "NQ",
+  "RTY",
+  "GC",
+  "CL",
+  "ZN",
+  "DX",
+  "6E",
+  "6J"
+ ],
+ "instruments": [
+  {
+   "id": "stock:NVDA",
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis",
+    "mega_cap"
+   ],
+   "liquidity_score": 1.0,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.13,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:TSLA",
+   "ticker": "TSLA",
+   "name": "Tesla",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "autos",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.9769,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.46,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.22,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:AAPL",
+   "ticker": "AAPL",
+   "name": "Apple",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "hardware",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.9538,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.42,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.19,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:MSFT",
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "software",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.9308,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:AMZN",
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "consumer",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.9077,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.68,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:META",
+   "ticker": "META",
+   "name": "Meta Platforms",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "internet",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.8846,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.44,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IDN",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:GOOGL",
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "internet",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.8615,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.47,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.09,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:AMD",
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis"
+   ],
+   "liquidity_score": 0.8385,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.22,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.13,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:AVGO",
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.8154,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.3,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.25,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:TSM",
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis",
+    "foundry"
+   ],
+   "liquidity_score": 0.7923,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "TWN",
+     "weight": 0.45,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:PLTR",
+   "ticker": "PLTR",
+   "name": "Palantir",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "software"
+   ],
+   "liquidity_score": 0.7692,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.65,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:JPM",
+   "ticker": "JPM",
+   "name": "JPMorgan Chase",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "banks"
+   ],
+   "liquidity_score": 0.7462,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.78,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:BAC",
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "banks"
+   ],
+   "liquidity_score": 0.7231,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.88,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:NFLX",
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "media"
+   ],
+   "liquidity_score": 0.7,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.42,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:XOM",
+   "ticker": "XOM",
+   "name": "Exxon Mobil",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "energy",
+    "oil_major"
+   ],
+   "liquidity_score": 0.6769,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GUY",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "QAT",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NGA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:CVX",
+   "ticker": "CVX",
+   "name": "Chevron",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "energy",
+    "oil_major"
+   ],
+   "liquidity_score": 0.6538,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.55,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KAZ",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ISR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "THA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NGA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:WMT",
+   "ticker": "WMT",
+   "name": "Walmart",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "retail"
+   ],
+   "liquidity_score": 0.6308,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.85,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:COST",
+   "ticker": "COST",
+   "name": "Costco",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "retail"
+   ],
+   "liquidity_score": 0.6077,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.73,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.14,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:LLY",
+   "ticker": "LLY",
+   "name": "Eli Lilly",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "pharma"
+   ],
+   "liquidity_score": 0.5846,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.58,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:UNH",
+   "ticker": "UNH",
+   "name": "UnitedHealth",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "health"
+   ],
+   "liquidity_score": 0.5615,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.92,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "COL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:V",
+   "ticker": "V",
+   "name": "Visa",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "payments"
+   ],
+   "liquidity_score": 0.5385,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:MA",
+   "ticker": "MA",
+   "name": "Mastercard",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "payments"
+   ],
+   "liquidity_score": 0.5154,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.4,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:ORCL",
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "software"
+   ],
+   "liquidity_score": 0.4923,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.6,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:BRK.B",
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "conglomerate",
+    "mega_cap"
+   ],
+   "liquidity_score": 0.4692,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.85,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:KO",
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "staples"
+   ],
+   "liquidity_score": 0.4462,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.38,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NGA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ZAF",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:PEP",
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "staples"
+   ],
+   "liquidity_score": 0.4231,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.58,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:ASML",
+   "ticker": "ASML",
+   "name": "ASML",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis_equipment"
+   ],
+   "liquidity_score": 0.4,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "TWN",
+     "weight": 0.3,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NLD",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:NVO",
+   "ticker": "NVO",
+   "name": "Novo Nordisk",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "pharma"
+   ],
+   "liquidity_score": 0.3769,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.55,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DNK",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:TM",
+   "ticker": "TM",
+   "name": "Toyota Motor",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "autos"
+   ],
+   "liquidity_score": 0.3538,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.22,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "THA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IDN",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:BABA",
+   "ticker": "BABA",
+   "name": "Alibaba",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "internet"
+   ],
+   "liquidity_score": 0.3308,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.85,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:SHEL",
+   "ticker": "SHEL",
+   "name": "Shell",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "energy",
+    "oil_major"
+   ],
+   "liquidity_score": 0.3077,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.25,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NLD",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "QAT",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MYS",
+     "weight": 0.09,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NGA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:BHP",
+   "ticker": "BHP",
+   "name": "BHP Group",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "mining"
+   ],
+   "liquidity_score": 0.2846,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "AUS",
+     "weight": 0.4,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.4,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHL",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:RIO",
+   "ticker": "RIO",
+   "name": "Rio Tinto",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "mining"
+   ],
+   "liquidity_score": 0.2615,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.4,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:MU",
+   "ticker": "MU",
+   "name": "Micron",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis"
+   ],
+   "liquidity_score": 0.2385,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.45,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:INTC",
+   "ticker": "INTC",
+   "name": "Intel",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis"
+   ],
+   "liquidity_score": 0.2154,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.27,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.27,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ISR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:QCOM",
+   "ticker": "QCOM",
+   "name": "Qualcomm",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "semis"
+   ],
+   "liquidity_score": 0.1923,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.45,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:GS",
+   "ticker": "GS",
+   "name": "Goldman Sachs",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "banks"
+   ],
+   "liquidity_score": 0.1692,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.65,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:CAT",
+   "ticker": "CAT",
+   "name": "Caterpillar",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "industrials"
+   ],
+   "liquidity_score": 0.1462,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.4,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "stock:BA",
+   "ticker": "BA",
+   "name": "Boeing",
+   "market": "stock",
+   "asset_class": "equity",
+   "tags": [
+    "aerospace"
+   ],
+   "liquidity_score": 0.1231,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.55,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.07,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:SPY",
+   "ticker": "SPY",
+   "name": "SPDR S&P 500 ETF",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_large",
+    "index"
+   ],
+   "liquidity_score": 1.0,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:QQQ",
+   "ticker": "QQQ",
+   "name": "Invesco QQQ Trust",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_tech",
+    "index"
+   ],
+   "liquidity_score": 0.969,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:IWM",
+   "ticker": "IWM",
+   "name": "iShares Russell 2000",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_small",
+    "index"
+   ],
+   "liquidity_score": 0.9379,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.88,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:TQQQ",
+   "ticker": "TQQQ",
+   "name": "ProShares UltraPro QQQ",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "levered",
+    "us_tech"
+   ],
+   "liquidity_score": 0.9069,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:SQQQ",
+   "ticker": "SQQQ",
+   "name": "ProShares UltraPro Short QQQ",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "inverse",
+    "us_tech"
+   ],
+   "liquidity_score": 0.8759,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:VOO",
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_large",
+    "index"
+   ],
+   "liquidity_score": 0.8448,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:IVV",
+   "ticker": "IVV",
+   "name": "iShares Core S&P 500",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_large",
+    "index"
+   ],
+   "liquidity_score": 0.8138,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:VTI",
+   "ticker": "VTI",
+   "name": "Vanguard Total Stock Market",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_total",
+    "index"
+   ],
+   "liquidity_score": 0.7828,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:DIA",
+   "ticker": "DIA",
+   "name": "SPDR Dow Jones Industrial",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_large",
+    "index"
+   ],
+   "liquidity_score": 0.7517,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:EEM",
+   "ticker": "EEM",
+   "name": "iShares MSCI Emerging Markets",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "em",
+    "index"
+   ],
+   "liquidity_score": 0.7207,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.3,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.18,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.17,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.11,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ZAF",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IDN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "THA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MYS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TUR",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:EFA",
+   "ticker": "EFA",
+   "name": "iShares MSCI EAFE",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "developed_ex_us",
+    "index"
+   ],
+   "liquidity_score": 0.6897,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "JPN",
+     "weight": 0.22,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.14,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.11,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.09,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.09,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NLD",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SWE",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DNK",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ESP",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ITA",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ISR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:FXI",
+   "ticker": "FXI",
+   "name": "iShares China Large-Cap",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "china"
+   ],
+   "liquidity_score": 0.6586,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.8,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "HKG",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:EWJ",
+   "ticker": "EWJ",
+   "name": "iShares MSCI Japan",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "japan"
+   ],
+   "liquidity_score": 0.6276,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "JPN",
+     "weight": 1.0,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:EWZ",
+   "ticker": "EWZ",
+   "name": "iShares MSCI Brazil",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "brazil"
+   ],
+   "liquidity_score": 0.5966,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "BRA",
+     "weight": 1.0,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:INDA",
+   "ticker": "INDA",
+   "name": "iShares MSCI India",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "india"
+   ],
+   "liquidity_score": 0.5655,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "IND",
+     "weight": 1.0,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:VGK",
+   "ticker": "VGK",
+   "name": "Vanguard FTSE Europe",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "europe"
+   ],
+   "liquidity_score": 0.5345,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "GBR",
+     "weight": 0.2,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.15,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.14,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.14,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NLD",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SWE",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DNK",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ESP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ITA",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "BEL",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:XLK",
+   "ticker": "XLK",
+   "name": "Technology Select Sector SPDR",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_tech"
+   ],
+   "liquidity_score": 0.5034,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:XLF",
+   "ticker": "XLF",
+   "name": "Financial Select Sector SPDR",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_financials"
+   ],
+   "liquidity_score": 0.4724,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.88,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:XLE",
+   "ticker": "XLE",
+   "name": "Energy Select Sector SPDR",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_energy"
+   ],
+   "liquidity_score": 0.4414,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.55,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.08,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "QAT",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GUY",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KAZ",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "NGA",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:XLV",
+   "ticker": "XLV",
+   "name": "Health Care Select Sector SPDR",
+   "market": "etf",
+   "asset_class": "equity",
+   "tags": [
+    "us_health"
+   ],
+   "liquidity_score": 0.4103,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.88,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "etf:GLD",
+   "ticker": "GLD",
+   "name": "SPDR Gold Shares",
+   "market": "etf",
+   "asset_class": "metal",
+   "tags": [
+    "gold"
+   ],
+   "liquidity_score": 0.3793,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.22,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.18,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ZAF",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "PER",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "GHA",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "etf:SLV",
+   "ticker": "SLV",
+   "name": "iShares Silver Trust",
+   "market": "etf",
+   "asset_class": "metal",
+   "tags": [
+    "silver"
+   ],
+   "liquidity_score": 0.3483,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "MEX",
+     "weight": 0.24,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "PER",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.14,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.13,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.12,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "POL",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHL",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "etf:USO",
+   "ticker": "USO",
+   "name": "United States Oil Fund",
+   "market": "etf",
+   "asset_class": "energy",
+   "tags": [
+    "crude"
+   ],
+   "liquidity_score": 0.3172,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.2,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.17,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "XHRM",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.12,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRQ",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRN",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "KWT",
+     "weight": 0.03,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "etf:TLT",
+   "ticker": "TLT",
+   "name": "iShares 20+ Year Treasury",
+   "market": "etf",
+   "asset_class": "rates",
+   "tags": [
+    "ust_long"
+   ],
+   "liquidity_score": 0.2862,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "etf:IEF",
+   "ticker": "IEF",
+   "name": "iShares 7-10 Year Treasury",
+   "market": "etf",
+   "asset_class": "rates",
+   "tags": [
+    "ust_mid"
+   ],
+   "liquidity_score": 0.2552,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "etf:SHY",
+   "ticker": "SHY",
+   "name": "iShares 1-3 Year Treasury",
+   "market": "etf",
+   "asset_class": "rates",
+   "tags": [
+    "ust_short"
+   ],
+   "liquidity_score": 0.2241,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "etf:HYG",
+   "ticker": "HYG",
+   "name": "iShares High Yield Corporate",
+   "market": "etf",
+   "asset_class": "rates",
+   "tags": [
+    "credit_hy"
+   ],
+   "liquidity_score": 0.1931,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "etf:LQD",
+   "ticker": "LQD",
+   "name": "iShares Investment Grade Corporate",
+   "market": "etf",
+   "asset_class": "rates",
+   "tags": [
+    "credit_ig"
+   ],
+   "liquidity_score": 0.1621,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "etf:UUP",
+   "ticker": "UUP",
+   "name": "Invesco DB US Dollar Bullish",
+   "market": "etf",
+   "asset_class": "fx_usd",
+   "tags": [
+    "usd"
+   ],
+   "liquidity_score": 0.131,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.4,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.15,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.15,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.1,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "SWE",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:ES",
+   "ticker": "ES",
+   "name": "E-mini S&P 500",
+   "market": "future",
+   "asset_class": "equity",
+   "tags": [
+    "index"
+   ],
+   "liquidity_score": 1.0,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "future:NQ",
+   "ticker": "NQ",
+   "name": "E-mini Nasdaq-100",
+   "market": "future",
+   "asset_class": "equity",
+   "tags": [
+    "index"
+   ],
+   "liquidity_score": 0.9619,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.5,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.12,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.1,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "SGP",
+     "weight": 0.06,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "future:CL",
+   "ticker": "CL",
+   "name": "WTI Crude Oil",
+   "market": "future",
+   "asset_class": "energy",
+   "tags": [
+    "crude"
+   ],
+   "liquidity_score": 0.9238,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.2,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.17,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "XHRM",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.12,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRQ",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRN",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "KWT",
+     "weight": 0.03,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:GC",
+   "ticker": "GC",
+   "name": "Gold",
+   "market": "future",
+   "asset_class": "metal",
+   "tags": [
+    "gold"
+   ],
+   "liquidity_score": 0.8857,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.22,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.18,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ZAF",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "PER",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "GHA",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:ZN",
+   "ticker": "ZN",
+   "name": "10-Year T-Note",
+   "market": "future",
+   "asset_class": "rates",
+   "tags": [
+    "ust"
+   ],
+   "liquidity_score": 0.8476,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:RTY",
+   "ticker": "RTY",
+   "name": "E-mini Russell 2000",
+   "market": "future",
+   "asset_class": "equity",
+   "tags": [
+    "index"
+   ],
+   "liquidity_score": 0.8095,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.88,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "future:DX",
+   "ticker": "DX",
+   "name": "US Dollar Index",
+   "market": "future",
+   "asset_class": "fx_usd",
+   "tags": [
+    "usd"
+   ],
+   "liquidity_score": 0.7714,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.4,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.15,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.15,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.1,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHE",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "SWE",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:6E",
+   "ticker": "6E",
+   "name": "Euro FX",
+   "market": "future",
+   "asset_class": "fx_ex_usd",
+   "tags": [
+    "eur"
+   ],
+   "liquidity_score": 0.7333,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "DEU",
+     "weight": 0.3,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.2,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "ITA",
+     "weight": 0.15,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "ESP",
+     "weight": 0.1,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "NLD",
+     "weight": 0.1,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "BEL",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "AUT",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.05,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:6J",
+   "ticker": "6J",
+   "name": "Japanese Yen",
+   "market": "future",
+   "asset_class": "fx_ex_usd",
+   "tags": [
+    "jpy"
+   ],
+   "liquidity_score": 0.6952,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "JPN",
+     "weight": 1.0,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:ZB",
+   "ticker": "ZB",
+   "name": "30-Year T-Bond",
+   "market": "future",
+   "asset_class": "rates",
+   "tags": [
+    "ust"
+   ],
+   "liquidity_score": 0.6571,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:ZF",
+   "ticker": "ZF",
+   "name": "5-Year T-Note",
+   "market": "future",
+   "asset_class": "rates",
+   "tags": [
+    "ust"
+   ],
+   "liquidity_score": 0.619,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:ZT",
+   "ticker": "ZT",
+   "name": "2-Year T-Note",
+   "market": "future",
+   "asset_class": "rates",
+   "tags": [
+    "ust"
+   ],
+   "liquidity_score": 0.581,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.8,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.08,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.06,
+     "primary_channel": "Rates",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:YM",
+   "ticker": "YM",
+   "name": "E-mini Dow",
+   "market": "future",
+   "asset_class": "equity",
+   "tags": [
+    "index"
+   ],
+   "liquidity_score": 0.5429,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.62,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "GBR",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.04,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "MEX",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "KOR",
+     "weight": 0.03,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "FRA",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "TWN",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "IRL",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.02,
+     "primary_channel": "Earnings",
+     "basis": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "future:NG",
+   "ticker": "NG",
+   "name": "Natural Gas",
+   "market": "future",
+   "asset_class": "energy",
+   "tags": [
+    "gas"
+   ],
+   "liquidity_score": 0.5048,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "QAT",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "DEU",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "JPN",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "XBOS",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:BZ",
+   "ticker": "BZ",
+   "name": "Brent Crude",
+   "market": "future",
+   "asset_class": "energy",
+   "tags": [
+    "crude"
+   ],
+   "liquidity_score": 0.4667,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.2,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.17,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "XHRM",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "SAU",
+     "weight": 0.12,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CAN",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRQ",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ARE",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IRN",
+     "weight": 0.04,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "KWT",
+     "weight": 0.03,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "NOR",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.02,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:SI",
+   "ticker": "SI",
+   "name": "Silver",
+   "market": "future",
+   "asset_class": "metal",
+   "tags": [
+    "silver"
+   ],
+   "liquidity_score": 0.4286,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "MEX",
+     "weight": 0.24,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "PER",
+     "weight": 0.15,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "IND",
+     "weight": 0.14,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.13,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.12,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "POL",
+     "weight": 0.06,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHL",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:HG",
+   "ticker": "HG",
+   "name": "Copper",
+   "market": "future",
+   "asset_class": "metal",
+   "tags": [
+    "copper"
+   ],
+   "liquidity_score": 0.3905,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "CHN",
+     "weight": 0.4,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHL",
+     "weight": 0.25,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "PER",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "COD",
+     "weight": 0.08,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "USA",
+     "weight": 0.07,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "AUS",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ZMB",
+     "weight": 0.05,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:6B",
+   "ticker": "6B",
+   "name": "British Pound",
+   "market": "future",
+   "asset_class": "fx_ex_usd",
+   "tags": [
+    "gbp"
+   ],
+   "liquidity_score": 0.3524,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "GBR",
+     "weight": 1.0,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:6A",
+   "ticker": "6A",
+   "name": "Australian Dollar",
+   "market": "future",
+   "asset_class": "fx_ex_usd",
+   "tags": [
+    "aud"
+   ],
+   "liquidity_score": 0.3143,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "AUS",
+     "weight": 0.8,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.2,
+     "primary_channel": "FX",
+     "basis": "settlement"
+    }
+   ]
+  },
+  {
+   "id": "future:ZC",
+   "ticker": "ZC",
+   "name": "Corn",
+   "market": "future",
+   "asset_class": "energy",
+   "tags": [
+    "grains"
+   ],
+   "liquidity_score": 0.2762,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.25,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ARG",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "UKR",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  },
+  {
+   "id": "future:ZS",
+   "ticker": "ZS",
+   "name": "Soybeans",
+   "market": "future",
+   "asset_class": "energy",
+   "tags": [
+    "grains"
+   ],
+   "liquidity_score": 0.2381,
+   "logo_uri": "",
+   "geo_exposure": [
+    {
+     "iso3": "USA",
+     "weight": 0.35,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "BRA",
+     "weight": 0.25,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "ARG",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "UKR",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "CHN",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    },
+    {
+     "iso3": "RUS",
+     "weight": 0.1,
+     "primary_channel": "Commodity",
+     "basis": "production"
+    }
+   ]
+  }
+ ]
+}

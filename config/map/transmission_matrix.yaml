@@ -1,0 +1,206 @@
+label: prior_v0
+polarity_note: +1 = tightening/escalation/supply-adverse/risk-negative
+R:
+  Monetary:
+    Rates:
+      equity: -0.6
+      rates: -0.9
+      fx_usd: 0.6
+      fx_ex_usd: -0.6
+      energy: -0.2
+      metal: -0.6
+    Liquidity:
+      equity: -0.5
+      rates: -0.5
+      fx_usd: 0.5
+      fx_ex_usd: -0.5
+      energy: -0.2
+      metal: -0.4
+    FX:
+      equity: -0.3
+      rates: -0.2
+      fx_usd: 0.7
+      fx_ex_usd: -0.7
+      energy: -0.1
+      metal: -0.4
+    _:
+      equity: -0.4
+      rates: -0.7
+      fx_usd: 0.5
+      fx_ex_usd: -0.5
+      energy: -0.15
+      metal: -0.4
+  RatesCredit:
+    Rates:
+      equity: -0.5
+      rates: -0.9
+      fx_usd: 0.5
+      fx_ex_usd: -0.5
+      energy: -0.2
+      metal: -0.5
+    Liquidity:
+      equity: -0.6
+      rates: -0.4
+      fx_usd: 0.5
+      fx_ex_usd: -0.5
+      energy: -0.2
+      metal: -0.3
+    RiskSentiment:
+      equity: -0.7
+      rates: 0.3
+      fx_usd: 0.4
+      fx_ex_usd: -0.4
+      energy: -0.3
+      metal: 0.2
+    _:
+      equity: -0.5
+      rates: -0.6
+      fx_usd: 0.4
+      fx_ex_usd: -0.4
+      energy: -0.2
+      metal: -0.3
+  EconData:
+    Rates:
+      equity: -0.4
+      rates: -0.7
+      fx_usd: 0.5
+      fx_ex_usd: -0.5
+      energy: 0.1
+      metal: -0.4
+    Earnings:
+      equity: -0.3
+      rates: -0.3
+      fx_usd: 0.2
+      fx_ex_usd: -0.2
+      energy: 0.1
+      metal: -0.1
+    RiskSentiment:
+      equity: -0.4
+      rates: -0.3
+      fx_usd: 0.3
+      fx_ex_usd: -0.3
+      energy: 0.1
+      metal: -0.2
+    _:
+      equity: -0.35
+      rates: -0.55
+      fx_usd: 0.4
+      fx_ex_usd: -0.4
+      energy: 0.1
+      metal: -0.3
+  Fundamental:
+    Commodity:
+      equity: -0.3
+      rates: -0.2
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.9
+      metal: 0.4
+    Earnings:
+      equity: -0.6
+      rates: -0.1
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: -0.1
+      metal: -0.1
+    _:
+      equity: -0.3
+      rates: -0.15
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.4
+      metal: 0.2
+  Cyber:
+    RiskSentiment:
+      equity: -0.7
+      rates: 0.3
+      fx_usd: 0.2
+      fx_ex_usd: -0.2
+      energy: -0.2
+      metal: 0.3
+    SupplyChain:
+      equity: -0.4
+      rates: 0.1
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.2
+      metal: 0.1
+    _:
+      equity: -0.5
+      rates: 0.2
+      fx_usd: 0.15
+      fx_ex_usd: -0.15
+      energy: 0
+      metal: 0.2
+  Geopolitical:
+    RiskSentiment:
+      equity: -0.7
+      rates: 0.4
+      fx_usd: 0.3
+      fx_ex_usd: -0.3
+      energy: 0.6
+      metal: 0.6
+    Commodity:
+      equity: -0.4
+      rates: 0.1
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.9
+      metal: 0.4
+    SupplyChain:
+      equity: -0.4
+      rates: 0
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.5
+      metal: 0.3
+    Sanctions:
+      equity: -0.3
+      rates: 0.1
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.5
+      metal: 0.3
+    _:
+      equity: -0.5
+      rates: 0.2
+      fx_usd: 0.2
+      fx_ex_usd: -0.2
+      energy: 0.5
+      metal: 0.4
+  Geoeconomic:
+    Sanctions:
+      equity: -0.4
+      rates: 0.1
+      fx_usd: 0.2
+      fx_ex_usd: -0.2
+      energy: 0.5
+      metal: 0.3
+    SupplyChain:
+      equity: -0.5
+      rates: 0
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.4
+      metal: 0.2
+    Commodity:
+      equity: -0.3
+      rates: 0
+      fx_usd: 0.1
+      fx_ex_usd: -0.1
+      energy: 0.7
+      metal: 0.3
+    RiskSentiment:
+      equity: -0.5
+      rates: 0.2
+      fx_usd: 0.2
+      fx_ex_usd: -0.2
+      energy: 0.2
+      metal: 0.2
+    _:
+      equity: -0.4
+      rates: 0.1
+      fx_usd: 0.15
+      fx_ex_usd: -0.15
+      energy: 0.3
+      metal: 0.2

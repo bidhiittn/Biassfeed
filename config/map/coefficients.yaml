@@ -1,0 +1,41 @@
+version: map_core_v1
+label: prior_v0
+kappa: 1.0
+gamma: 0.7
+z_cap: 3.0
+spillover:
+  lambda: 0.3
+  per_source_cap: 0.6
+  hops: 2
+loc_factor:
+  primary: 1.0
+  affected: 0.5
+default_basket:
+- ES
+- NQ
+- RTY
+- GC
+- CL
+- ZN
+- DX
+- 6E
+- 6J
+top_n_liquid: 25
+magnitude:
+  cyber:
+    severity: 0.4
+    systemic_reach: 0.25
+    market_cap_at_risk: 0.2
+    sector_criticality: 0.15
+  geopolitical:
+    escalation: 0.45
+    trend: 0.15
+    proximity: 0.25
+    nuclear_actor: 0.15
+  geoeconomic:
+    trade_gdp: 0.4
+    sector_criticality: 0.3
+    retaliation: 0.3
+    trade_gdp_saturation: 0.05
+calibration_target:
+  busy_day_median: 40.0

@@ -1,0 +1,15 @@
+label: prior_v0
+family_hours:
+  Monetary: 96
+  RatesCredit: 24
+  EconData: 12
+  Fundamental: 24
+  Cyber: 48
+  Geopolitical: 168
+  Geoeconomic: 336
+subfamily_hours:
+  sanctions: 504
+  tariff: 504
+  cyber_ongoing: 96
+  cb_decision: 120
+  scheduled_data: 12
