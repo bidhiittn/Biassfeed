@@ -11,8 +11,11 @@ from .analog import Analogs
 from .calibration import Isotonic
 from .cmecal import NY
 from .engine import FeatureVector, run_engine
+from .eventledger import EventLedger
 from .ledger import Ledger
 from .narrative import PILLAR_TAG, TemplateNarrative, _cap, _clause
+from .priced import already_priced, driver_breakdown
+from .scorecard import Scorecard
 from .store import ReportStore
 from .synth import INSTR, LEVELS
 
@@ -37,6 +40,9 @@ class Pipeline:
         self.kb = kb  # optional sqlite connection from kb.connect(): retrieval of doctrine chunks (paraphrase-only)
         self.analyst = analyst  # optional AnalysisService: adversarial counter-case + post-mortems
         self.analogs = Analogs(world)
+        self.events = EventLedger()  # catalysts known to the world (T1)
+        self.scorecard = Scorecard()  # one thesis per published report (T10)
+        self._thesis: dict[str, int] = {}
         self._cal: dict = {}
         self.held: list[dict] = []
         self._s: dict = {}
@@ -68,6 +74,34 @@ class Pipeline:
         fi = history.fragility_index(st.frag)["index"] if getattr(st, "frag", None) else 0.0
         fv = FeatureVector(inst, horizon, cutoff, drivers, st.regime, 0.5 if st.outage else 1.0, dens, conflict, d0830, fi)
         return fv, zmap, ref
+
+    # ---------- T11 report fields ----------
+    def _catalysts(self, cutoff: dt.datetime) -> list[dict]:
+        """Next 1-3 known events strictly after the evidence cutoff (empty if the world knows none)."""
+        imp = {"low": 1, "medium": 2, "high": 3}
+        last = self.w.days[-1] if self.w.days else cutoff.date()
+        d = cutoff.date()
+        while d <= min(last, cutoff.date() + dt.timedelta(days=14)):
+            for e in self.w.events_on(d):
+                try:
+                    self.events.add_event(e.id, e.name, "fed" if e.name == "FOMC" else "data", e.release_ts,
+                                          imp.get(e.importance, 1), e.consensus, e.prior)
+                except Exception:  # already registered
+                    pass
+            d += dt.timedelta(days=1)
+        return [{"name": c["name"], "ts": c["ts"], "importance": c["importance"]}
+                for c in self.events.next_catalysts(cutoff, 3)]
+
+    def _secondary_views(self, inst: str, horizon: str, cutoff: dt.datetime) -> list[dict]:
+        out = []
+        for h in ("overnight", "rth", "daily", "weekly"):
+            if h == horizon:
+                continue
+            r = self.led.latest_other(inst, h, cutoff.timestamp(), self.model_id)
+            if r:
+                out.append({"horizon": h, "bias": r["direction"], "conviction": r["label"], "trade_date": r["trade_date"],
+                            "label": f"latest {h} call (separate window)"})
+        return out
 
     # ---------- calibration ----------
     def _calibrator(self, horizon: str, cutoff: dt.datetime):
@@ -142,6 +176,9 @@ class Pipeline:
             "model": {"engine": res.engine_version, "narrative": getattr(self.narr, "version", "n/a"), "data_health": packet["data_health"]},
             "history_context": packet.get("history"), "doctrine_refs": [d["ref"] for d in packet.get("doctrine", [])],
             "caps_applied": res.caps_applied, "inputs_hash": res.inputs_hash, "narrative_degraded": degraded,
+            "primary_horizon": w.horizon, "secondary_views": self._secondary_views(inst, w.horizon, cutoff),
+            "catalysts": self._catalysts(cutoff), "what_would_change_my_mind": [f"{i['driver'].replace('_', ' ')} moves {i['delta_z_to_neutral']:+.1f} sigma" for i in res.invalidations],
+            "already_priced": already_priced(True, bool(evs)), "driver_breakdown": driver_breakdown(res.contributions),
             "validators": [f.rule for f in fails], "operator_adjusted": False, "synthetic": True, "disclaimer": DISCLAIMER,
         }
 
@@ -202,11 +239,27 @@ class Pipeline:
                          label=res.conviction_label, p_correct=p_correct, regime=fv.regime.quadrant,
                          event_day=int(bool(evs)), shadow=self.shadow, contributions=res.contributions,
                          pillars=res.pillar_contributions, week=f"{w.end.isocalendar().year}-{w.end.isocalendar().week:02d}")
+        if not self.shadow:
+            self._record_thesis(report, key, inst, horizon, d, w, prepared, res, p_correct)
         return report
+
+    def _record_thesis(self, report, key, inst, horizon, d, w, prepared, res, p_correct) -> None:
+        po = self.w.window_prices(inst, w)[0]  # window-open price only; no forward prices are read here
+        implied = grading.implied_move(self.w.vol_level(inst, d), self.w.variance_share(w))
+        band = self.cfg["neutral_band_fraction"] * implied
+        prob = p_correct if p_correct is not None else min(0.95, 0.5 + 0.2 * res.conviction_score / 100.0)
+        top = sorted(report["driver_breakdown"], key=lambda b: -b["share"])[:2]  # credit modules that actually drove the call
+        mods = [b["bucket"] for b in top if b["share"] > 0] or ["other"]
+        inv = "; ".join(report["invalidation"]) or "no directional call to invalidate (neutral)"
+        self._thesis[key] = self.scorecard.record(
+            inst, horizon, res.direction, prob, inv, band, [c["name"] for c in report["catalysts"]],
+            {"inputs_hash": res.inputs_hash, "probability_source": "calibrated" if p_correct is not None else "prior_v0"},
+            mods, prepared, w.end, po)
 
     # ---------- grading ----------
     def grade_due(self, now: dt.datetime) -> int:
         n = 0
+        paths: dict[int, list[float]] = {}
         for r in self.led.ungraded(now, self.shadow):
             inst, d = r["instrument"], dt.date.fromisoformat(r["trade_date"])
             ws, we = dt.datetime.fromisoformat(r["window_start"]), dt.datetime.fromisoformat(r["window_end"])
@@ -216,9 +269,14 @@ class Pipeline:
             implied = grading.implied_move(self.w.vol_level(inst, d), self.w.variance_share(w))
             g = grading.grade(r["direction"], ret, implied, self.cfg["neutral_band_fraction"])
             exc = grading.excursions(r["direction"], po, path)
+            tid = self._thesis.get(r["report_key"])
+            if tid is not None:
+                paths[tid] = [po, *path, pc]
             self.led.add_outcome(r["report_key"], ret, implied, g, grading.signed_standardized(r["direction"], ret, implied),
                                  exc[0] if exc else None, exc[1] if exc else None, (we + dt.timedelta(minutes=15)).timestamp())
             n += 1
+        if paths:
+            self.scorecard.grade_due(now, paths)
         return n
 
     # ---------- orchestration ----------

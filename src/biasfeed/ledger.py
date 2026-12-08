@@ -72,6 +72,13 @@ class Ledger:
         args = (instrument, horizon, before_end_ts) + ((model_id,) if model_id else ())
         return self.db.execute(q, args).fetchone()
 
+    def latest_other(self, instrument: str, horizon: str, cutoff_ts: float, model_id: str | None = None):
+        """Most recent published call for `horizon` made at or before the cutoff whose window has not ended."""
+        q = ("SELECT * FROM bias_run WHERE instrument=? AND horizon=? AND cutoff_ts<=? AND window_end_ts>? AND shadow=0 "
+             + ("AND model_id=? " if model_id else "") + "ORDER BY cutoff_ts DESC, version DESC LIMIT 1")
+        args = (instrument, horizon, cutoff_ts, cutoff_ts) + ((model_id,) if model_id else ())
+        return self.db.execute(q, args).fetchone()
+
     def final_rows(self, model_id: str | None = None, shadow: int = 0) -> list[sqlite3.Row]:
         """Graded rows, latest version per (instrument, horizon, window) only (graded as finally published)."""
         q = ("SELECT r.*, o.ret, o.implied, o.grade, o.signed_std, o.mfe, o.mae FROM bias_run r JOIN outcome o USING(report_key) "

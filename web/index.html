@@ -166,6 +166,9 @@ ${o?`<div class="out"><span class="g ${o.g}">${o.g.toUpperCase()}</span><span>${
 <details><summary><em>04</em>Key reasons</summary><div>${li(r.r,x=>'<li><span class="tag">'+esc(x[0])+'</span>'+esc(x[1])+'</li>')}</div></details>
 <details><summary><em>05</em>Events in this window</summary><div>${li(r.e,x=>'<li><b>'+esc(x[0])+'</b> · '+ftime(x[1])+' · '+esc(x[2])+' importance · consensus '+esc(x[3])+'</li>')}</div></details>
 <details><summary><em>06</em>Change since prior report</summary><div>${li(r.g,x=>'<li>'+esc(x)+'</li>')}</div></details>
+${r.ct&&r.ct.length?`<details><summary><em>08</em>Next catalysts</summary><div>${li(r.ct,x=>'<li><b>'+esc(x.name)+'</b> · '+ftime(x.ts)+' · importance '+esc(x.importance)+'</li>')}</div></details>`:''}
+${r.sv&&r.sv.length?`<details><summary><em>09</em>Other horizons (separate windows)</summary><div>${li(r.sv,x=>'<li><b>'+esc(x.horizon)+'</b>: '+esc(x.bias)+', '+esc(x.conviction)+' conviction · '+esc(x.trade_date)+'</li>')}</div></details>`:''}
+${r.db&&r.db.length?`<details><summary><em>10</em>Driver breakdown</summary><div>${li(r.db,x=>'<li><span class="tag">'+esc(x.bucket)+'</span>'+(x.contribution>=0?'+':'')+x.contribution.toFixed(3)+' · '+Math.round(x.share*100)+'% of total</li>')}<p class="meta">Already priced: ${esc((r.ap||'unknown').replace('_',' '))}</p></div></details>`:''}
 ${r.hc?`<details><summary><em>07</em>Historical context</summary><div><p>${esc(r.hc.text)}</p><p class="meta">Stage: ${esc(r.hc.stage)} · fragility ${Math.round(r.hc.fragility*100)}/100 · ${esc((r.hc.refs||[]).join(' '))}</p></div></details>`:''}
 <p class="foot">Model ${esc(r.mv)} · report v${r.v} · hash ${esc(r.hs)} · data ${esc(r.dh)}${r.cap&&r.cap.length?' · caps: '+esc(r.cap.join(', ')):''}<br>Educational macro analysis; not investment advice. Futures involve substantial risk of loss; past performance is not indicative.</p></article>`}
 function calendar(){

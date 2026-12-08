@@ -42,6 +42,11 @@ LEVELS = {  # observable market levels derived from drivers (used as evidence nu
     "fed_communication": ("Fed communication tone", 0.0, 1.0, "sigma"),
     "consumer_strength": ("consumer health composite", 0.0, 1.0, "sigma"),
     "research_signal": ("research synthesis signal", 0.0, 1.0, "sigma"),
+    "washout": ("positioning washout score", 0.0, 1.0, "sigma"),
+    "oil_risk_premium": ("oil risk premium", 0.0, 4.0, "dollars per barrel"),
+    "equity_internals": ("equity internals composite", 0.0, 1.0, "sigma"),
+    "seasonal_analog": ("seasonal analog signal", 0.0, 1.0, "sigma"),
+    "inflation_pipeline": ("inflation pipeline signal", 0.0, 1.0, "sigma"),
 }
 
 

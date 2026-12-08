@@ -36,6 +36,11 @@ PH = {
     "fed_communication": ("a more hawkish Fed message", "a more dovish Fed message"),
     "consumer_strength": ("firmer consumer data", "softer consumer data"),
     "research_signal": ("a constructive research consensus", "a cautious research consensus"),
+    "washout": ("a forced-selling washout that has run its course", "crowded and complacent positioning"),
+    "oil_risk_premium": ("a rising oil risk premium", "a fading oil risk premium"),
+    "equity_internals": ("firmer equity internals", "weaker equity internals"),
+    "seasonal_analog": ("a favorable seasonal analog", "an unfavorable seasonal analog"),
+    "inflation_pipeline": ("a re-accelerating inflation pipeline", "a cooling inflation pipeline"),
 }
 PILLAR_TAG = {"P1": "policy", "P2": "rates", "P3": "inflation", "P4": "growth", "P5": "liquidity", "P6": "credit",
               "P7": "dollar", "P8": "earnings", "P9": "positioning", "P10": "geopolitics", "P11": "research"}

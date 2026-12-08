@@ -20,7 +20,9 @@ def compact(r: dict, out: dict | None) -> dict:
             "e": [[e["name"], e["ts"], e["importance"], e["consensus"]] for e in r["events"]], "g": r["change_since_prior"],
             "dc": r["considered_and_discounted"], "ws": r["window"]["start"], "we": r["window"]["end"], "cut": r["evidence_cutoff"],
             "prep": r["prepared_at"], "c": r["contract"], "mv": r["model"]["engine"], "hs": r["hash"][:10], "cap": r["caps_applied"],
-            "dh": r["model"]["data_health"], "hc": r.get("history_context"), "dr": r.get("doctrine_refs", []), "out": out}
+            "dh": r["model"]["data_health"], "hc": r.get("history_context"), "dr": r.get("doctrine_refs", []), "out": out,
+            "ph": r.get("primary_horizon"), "sv": r.get("secondary_views", []), "ct": r.get("catalysts", []),
+            "wm": r.get("what_would_change_my_mind", []), "ap": r.get("already_priced"), "db": r.get("driver_breakdown", [])}
 
 
 ASSET_NAMES = {"rates": "US Treasuries", "fx": "US Dollar", "equities": "US Equities", "credit": "Credit", "commodities": "Gold & Commodities", "vol_liq": "Volatility & Liquidity"}

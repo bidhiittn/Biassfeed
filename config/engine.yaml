@@ -29,12 +29,17 @@ drivers:
   fed_communication: P1     # role-weighted hawk-dove change in Fed communication (+ = hawkish)
   consumer_strength: P4     # consumer health composite (+ = stronger)
   research_signal: P11      # synthesis of the 29 research sources, already price-bias oriented (+ = bullish for the asset)
+  washout: P9               # positioning capitulation score x1.5 (+ = washed out, contrarian supportive); positioning.py
+  oil_risk_premium: P10     # oil price minus supply-fitted price (+ = supply-adverse); oil.py
+  equity_internals: P8      # ratio divergence / correlation break composite (+ = supportive); internals.py
+  seasonal_analog: P9       # event-study analog signal (+ = historically supportive); event_analogs.py
+  inflation_pipeline: P3    # PPI -> CPI -> core regime tag (+ = hotter); inflation_pipeline.py
 # horizon -> pillar weight (file 04 section 5; initial priors, to be tuned walk-forward)
 horizon_weights:
-  overnight: {P1: 1.0, P2: 1.0, P3: 0.6, P4: 0.5, P5: 0.3, P6: 0.7, P7: 1.0, P8: 0.3, P10: 0.9, P11: 0.4}
-  rth:       {P1: 0.8, P2: 0.9, P3: 1.0, P4: 1.0, P5: 0.4, P6: 0.7, P7: 0.6, P8: 0.4, P10: 0.5, P11: 0.2}
-  daily:     {P1: 0.8, P2: 0.8, P3: 0.8, P4: 0.8, P5: 0.6, P6: 0.7, P7: 0.6, P8: 0.6, P10: 0.4, P11: 0.6}
-  weekly:    {P1: 1.0, P2: 0.8, P3: 0.9, P4: 0.9, P5: 0.8, P6: 0.9, P7: 0.5, P8: 0.9, P10: 0.2, P11: 1.0}
+  overnight: {P1: 1.0, P2: 1.0, P3: 0.6, P4: 0.5, P5: 0.3, P6: 0.7, P7: 1.0, P8: 0.3, P9: 0.3, P10: 0.9, P11: 0.4}
+  rth:       {P1: 0.8, P2: 0.9, P3: 1.0, P4: 1.0, P5: 0.4, P6: 0.7, P7: 0.6, P8: 0.4, P9: 0.5, P10: 0.5, P11: 0.2}
+  daily:     {P1: 0.8, P2: 0.8, P3: 0.8, P4: 0.8, P5: 0.6, P6: 0.7, P7: 0.6, P8: 0.6, P9: 0.5, P10: 0.4, P11: 0.6}
+  weekly:    {P1: 1.0, P2: 0.8, P3: 0.9, P4: 0.9, P5: 0.8, P6: 0.9, P7: 0.5, P8: 0.9, P9: 0.4, P10: 0.2, P11: 1.0}
 # Sensitivity priors (doctrine, file 04 section 3). --- = 1.0, -- = 0.66, - = 0.33. Per +1 z of driver.
 # Entries with {pos_corr, neg_corr} are regime-selected by the stock-bond correlation sign;
 # entries with {default, stagflation} are selected by the growth/inflation quadrant.
@@ -55,6 +60,11 @@ betas:
     fed_communication: -0.5
     consumer_strength: 0.2
     research_signal: 0.6
+    washout: 0.5
+    oil_risk_premium: -0.15
+    equity_internals: 0.4
+    seasonal_analog: 0.25
+    inflation_pipeline: -0.4
   ES:
     policy_hawkish_repricing: -0.33
     real_yield: -0.66
@@ -71,6 +81,11 @@ betas:
     fed_communication: -0.33
     consumer_strength: 0.4
     research_signal: 0.6
+    washout: 0.4
+    oil_risk_premium: -0.25
+    equity_internals: 0.3
+    seasonal_analog: 0.25
+    inflation_pipeline: -0.25
   RTY:
     policy_hawkish_repricing: -0.66
     real_yield: -0.66
@@ -87,6 +102,11 @@ betas:
     fed_communication: -0.5
     consumer_strength: 0.5
     research_signal: 0.5
+    washout: 0.5
+    oil_risk_premium: -0.25
+    equity_internals: 0.3
+    seasonal_analog: 0.25
+    inflation_pipeline: -0.4
   GC:
     policy_hawkish_repricing: -0.33
     real_yield: -1.0
@@ -103,3 +123,8 @@ betas:
     fed_communication: -0.33
     consumer_strength: -0.2
     research_signal: 0.6
+    washout: 0.1
+    oil_risk_premium: 0.25
+    equity_internals: 0.0
+    seasonal_analog: 0.15
+    inflation_pipeline: 0.1
