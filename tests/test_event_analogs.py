@@ -23,7 +23,7 @@ def test_path_risk_warning_when_high_hit_rate_hides_drawdown():
     # 20 events; each: dip 12% then finish +2% -> hit rate 1.0, interim dd -12%
     closes, dates, events = [], [], []
     d = dt.date(2020, 1, 1)
-    for k in range(20):
+    for _ in range(20):
         events.append(d)
         for px in (100, 88, 95, 102):
             closes.append(px)
