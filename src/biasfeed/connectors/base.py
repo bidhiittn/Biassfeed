@@ -22,6 +22,12 @@ class UrllibHttp:
             return r.read()
 
 
+    def post(self, url: str, body: bytes, headers: dict | None = None) -> bytes:
+        req = urllib.request.Request(url, data=body, headers={"User-Agent": self.ua, **(headers or {})}, method="POST")
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            return r.read()
+
+
 @dataclass
 class RawBatch:
     source: str

@@ -5,6 +5,7 @@
   "postCreateCommand": "pip install -e '.[dev]'",
   "postStartCommand": "bash scripts/dev_start.sh",
   "postAttachCommand": "bash scripts/dev_start.sh",
+  "remoteEnv": { "BIASFEED_LIVE": "1" },
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": { "label": "BiasFeed app", "onAutoForward": "openPreview", "protocol": "http" }

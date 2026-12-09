@@ -18,7 +18,7 @@ from .store import ReportStore
 WEB = Path(__file__).resolve().parents[2] / "web"
 
 
-def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None, meta: dict | None = None, research_db=None, map_service=None):
+def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None = None, web_dir: Path = WEB, data_db=None, meta: dict | None = None, research_db=None, map_service=None, live=None):
     cal = cal or SessionCalendar()
     msvc = [map_service]  # built lazily on the first /v1/map request when not injected
     lock = threading.Lock()  # one shared SQLite connection per store: serialize request handling
@@ -31,6 +31,8 @@ def create_app(store: ReportStore, ledger: Ledger, cal: SessionCalendar | None =
 
     def route(path: str, q: dict, method: str = "GET", body: bytes = b""):
         import datetime as dt
+        if path == "/v1/live/snapshot":
+            return (200, live.snapshot()) if live is not None else (404, {"error": "live refresher not attached"})
         if path.startswith("/v1/map/"):
             from .macro_core.service import MapService
             if msvc[0] is None:

@@ -213,7 +213,7 @@ function render(){
       h+=`<span class="chip ${k}" role="status">${esc(c)}</span><div class="clock" id="clk">${clockText()}</div>`;
       h+=r?card(r):`<div class="card"><div class="kick">No report</div><p class="main">No report was published for ${S.inst} ${S.hz} on ${fdate(S.date)}. Weekends and exchange holidays carry no report; dates outside the data range are not in this demo.</p></div>`}}
   $('#app').innerHTML=h;
-  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a]),[['research','Research']]).map(x=>`<button data-view="${x[0]}" ${(x[0]===(S.view==='asset'?S.inst:S.view))?'aria-current="page"':''}><b>${x[0]==='today'?'Today':x[0]==='research'?'Research':x[1]}</b><small>${({today:'overview',ES:'S&amp;P',NQ:'Nasdaq',RTY:'Russell',GC:'Gold',research:'29 sources'})[x[0]]}</small></button>`).join('')+'<a class="navlink" href="map.html"><b>Map</b><small>macro</small></a>';
+  $('#nav').innerHTML=[['today','Today']].concat(ASSETS.map(a=>[a,a]),[['research','Research']]).map(x=>`<button data-view="${x[0]}" ${(x[0]===(S.view==='asset'?S.inst:S.view))?'aria-current="page"':''}><b>${x[0]==='today'?'Today':x[0]==='research'?'Research':x[1]}</b><small>${({today:'overview',ES:'S&amp;P',NQ:'Nasdaq',RTY:'Russell',GC:'Gold',research:'29 sources'})[x[0]]}</small></button>`).join('')+'<a class="navlink" href="map.html"><b>Map</b><small>macro</small></a><a class="navlink" href="live.html"><b>Live</b><small>data</small></a>';
   history.replaceState(null,'','#'+S.date)}
 function stepDate(n){const m=DATA.dates[S.inst+'|'+S.hz]||{},ks=Object.keys(m).sort();let i=ks.findIndex(x=>x>=S.date);if(i<0)i=ks.length;const j=n<0?(ks[i]===S.date?i-1:i-1):(ks[i]===S.date?i+1:i);if(ks[j])S.date=ks[j]}
 document.addEventListener('click',e=>{

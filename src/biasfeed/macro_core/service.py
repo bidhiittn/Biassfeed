@@ -20,11 +20,11 @@ THEME_NAMES = {"A": "Network Glow", "B": "Amber Flows", "C": "Dense Lilac"}
 
 class MapService:
     def __init__(self, cfg: MapConfig | None = None, store: MapStore | None = None, events=None,
-                 now_fn: Callable[[], dt.datetime] | None = None, macro_fn=macro_snapshot, covered=COVERED):
+                 now_fn: Callable[[], dt.datetime] | None = None, macro_fn=macro_snapshot, covered=COVERED, live=None):
         self.cfg = cfg or load_map_config()
         self.store = store or MapStore()
         self.now_fn = now_fn or (lambda: dt.datetime.now(dt.UTC))
-        self.macro_fn, self.covered = macro_fn, set(covered)
+        self.macro_fn, self.covered, self.live = macro_fn, set(covered), live
         self.store.put_events(events if events is not None else build_events(self.now_fn()))
         self._cache: OrderedDict[str, dict] = OrderedDict()
 
@@ -89,8 +89,22 @@ class MapService:
             raise KeyError(iso3)
         h, l = Horizon(horizon), Lens(lens)
         r = self._compute(markets, tickers, h, l, asof)
-        return build_panel(iso3, r["scores"], r["events"], self.cfg, r["sel"]["assets"], r["now"], h, l, self.macro_fn,
-                           self.covered, r["sid"])
+        panel = build_panel(iso3, r["scores"], r["events"], self.cfg, r["sel"]["assets"], r["now"], h, l, self.macro_fn,
+                            self.covered, r["sid"])
+        lm = self._live_macro(iso3)
+        if lm:
+            panel["live_macro"] = lm
+        return panel
+
+    LIVE_US = ("DGS2", "DGS10", "T10YIE", "BAMLH0A0HYM2", "BLS_UNRATE", "BLS_CPI_U_ALL", "BEA_GDP_REAL_QOQ_SAAR", "EIA_WTI_SPOT")
+
+    def _live_macro(self, iso3: str) -> dict | None:
+        """Real public-source values (not synthetic) for the US panel when the live refresher has data."""
+        if iso3 != "USA" or self.live is None:
+            return None
+        from ..live import LABELS
+        rows = [{"id": s, "label": LABELS.get(s, s), "obs_date": v[0], "value": v[1]} for s in self.LIVE_US if (v := self.live.latest(s))]
+        return {"live": True, "source": "public APIs (FRED, BLS, BEA, EIA)", "series": rows} if rows else None
 
     def notices(self, category: str | None = None, min_severity: int = 1, limit: int = 50) -> dict:
         now = self.now_fn()

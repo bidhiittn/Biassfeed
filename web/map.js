@@ -264,6 +264,7 @@ function renderPanel(p) {
    <span class="dc ${h.direction_label}">${h.direction_label}</span><span class="badge ${p.synthetic ? 'syn' : ''}">${p.synthetic ? 'SYNTHETIC' : 'live'}</span><span class="badge">confidence ${esc(cf.badge)}</span></div>
   <div class="bar"><i style="width:${Math.min(100, h.impact)}%"></i></div>
   <p>${esc(p.narrative.text)}</p>
+  ${p.live_macro ? `<details open><summary>Live US data <span class="badge">public APIs</span></summary>${li(p.live_macro.series, (x) => `<li>${esc(x.label)}: <b>${x.value}</b> <span class="mut">${esc(x.obs_date)}</span></li>`)}</details>` : ''}
   <details open><summary>Top drivers</summary>${li(p.top_drivers, (d) => `<li>${esc(d.title)} · ${Math.round(d.share * 100)}%${d.edge_type ? ' <span class="mut">(' + esc(d.edge_type) + ' from ' + esc(d.source_iso3) + ')</span>' : ''}${d.citations.length ? ' <span class="mut">[' + d.citations.join(',') + ']</span>' : ''}</li>`)}</details>
   <details><summary>Impact on selected assets</summary>${li(p.impact_on_assets, (a) => `<li><b>${esc(a.ticker)}</b> · ${esc(a.direction)} · ${a.magnitude} <span class="mut">${esc(a.rationale)}</span></li>`)}</details>
   <details><summary>International spillovers</summary>${li(p.spillovers, (s) => `<li>${esc(s.name)} — <span style="color:${EDGE[s.edge_type.split('>')[0]] || '#fff'}">${esc(s.edge_type)}</span> · ${esc(s.strength)}</li>`)}</details>

@@ -63,8 +63,22 @@ def build(days: int = 45):
 
 
 def make_app(days: int = 45):
+    import os
+    from pathlib import Path
+
+    from .live import KEYS, LiveRefresher
+    from .macro_core.service import MapService
     w, p = build(days)
-    return create_app(p.store, p.led, w.cal, meta={"engine": w.cfg["engine_version"], "live_synthetic": True}, research_db=p.research_db), p
+    live_on = os.environ.get("BIASFEED_LIVE") == "1" or any(os.environ.get(k) for k in KEYS.values())
+    if live_on:  # persistent store so history survives restarts; keys are read from the environment only
+        Path("data").mkdir(exist_ok=True)
+    live = LiveRefresher(connect("data/live.db" if live_on else ":memory:"))
+    if live_on:
+        live.start()
+        print("live data refresher started", flush=True)
+    app = create_app(p.store, p.led, w.cal, meta={"engine": w.cfg["engine_version"], "live_synthetic": True}, research_db=p.research_db,
+                     data_db=live.db, live=live, map_service=MapService(live=live))
+    return app, p
 
 
 def start(port: int = 8000, builder: Callable = make_app, days: int = 45):
