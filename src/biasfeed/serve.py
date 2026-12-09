@@ -54,7 +54,15 @@ def build(days: int = 45):
     w = SynthWorld(start=today - dt.timedelta(days=170), end=today + dt.timedelta(days=10), seed=21)
     p = Pipeline(w)
     past = [d for d in w.days if d <= today]
-    p.run_period(past[-days], past[-1])
+    from .llm_gemini import narrator_from_env
+    llm = narrator_from_env()
+    if llm is None or len(past) < 2:
+        p.run_period(past[-days], past[-1])
+    else:  # history uses the deterministic template (fast, free); only the newest day is written by the LLM
+        p.run_period(past[-days], past[-2])
+        p.narr = llm
+        p.run_period(past[-1], past[-1])  # validator failures or provider errors fall back to the template per report
+        print(f"LLM narrator active: {p.stats['degraded_narratives']} degraded to template", flush=True)
     p.grade_due(dt.datetime.now(NY))
     rdb = connect()
     seed_research(rdb, today)
