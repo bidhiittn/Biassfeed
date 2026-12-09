@@ -123,7 +123,7 @@ def build_panel(iso3: str, scores: dict[str, CountryScore], events: Sequence[Mac
     fresh_h = min(((now - dt.datetime.fromisoformat(s.retrieved_at_utc)).total_seconds() / 3600 for s in srcs), default=None)
     agree = abs(sc.direction)
     conf = (min(len(srcs) / 5, 1) + (0.0 if fresh_h is None else 1.0 if fresh_h <= 24 else 0.5 if fresh_h <= 72 else 0.2) + agree) / 3
-    synthetic = any(by_id[d.event_id].synthetic for d in drivers if d.event_id in by_id) or bool(macro and macro.get("synthetic"))
+    synthetic = any(e.synthetic for e in events) or bool(macro and macro.get("synthetic"))  # spillover-only panels inherit the dataset label
     badge = "low" if synthetic or conf < 0.4 else "medium" if conf < 0.7 else "high"
 
     # ---- grounded narrative (template); every number goes through `nums`

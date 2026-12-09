@@ -77,6 +77,22 @@ def main() -> int:
         pg.mouse.up(); pg.wait_for_timeout(700)
         perf = pg.evaluate("({frames: window.__map.perf.frames, draw: window.__map.perf.draw, long: window.__map.perf.long})")
         res["raf_interval_ms"] = stats(perf["frames"]); res["draw_ms"] = stats(perf["draw"]); res["frames_over_33ms"] = perf["long"]
+        # additional sections: lens variants, direction mode, notices, a no-data region, Strait of Hormuz chokepoint
+        pg.evaluate("window.__map.V.k = 2.2; window.__map.locate('SAU')"); pg.wait_for_timeout(200)
+        for lens in ("EnergyCommodities", "Cyber", "Geopolitical"):
+            pg.click("#tabs button[data-s=lens]"); pg.click(f"[data-l={lens}]"); pg.click("#sh-x"); pg.wait_for_timeout(900)
+            pg.screenshot(path=str(OUT / f"map_lens_{lens}.png"))
+        pg.click("#tabs button[data-s=lens]"); pg.click("[data-l=AllMacro]"); pg.click("#sh-x"); pg.wait_for_timeout(600)
+        pg.click("#tabs button[data-s=view]"); pg.check("#o-dir"); pg.click("#sh-x"); pg.wait_for_timeout(500)
+        pg.screenshot(path=str(OUT / "map_direction_mode.png"))
+        pg.click("#tabs button[data-s=view]"); pg.uncheck("#o-dir"); pg.click("#sh-x")
+        pg.click("#bell"); pg.wait_for_timeout(600); pg.screenshot(path=str(OUT / "map_notices.png")); pg.click("#sh-x")
+        pg.evaluate("window.__map.locate('KEN'); window.__map.selectCountry('KEN')"); pg.wait_for_selector("#panel.open"); pg.wait_for_timeout(700)
+        pg.screenshot(path=str(OUT / "map_no_data_region.png")); pg.click("#p-x")
+        pg.evaluate("window.__map.locate('XHRM'); window.__map.selectCountry('XHRM')"); pg.wait_for_selector("#panel.open"); pg.wait_for_timeout(700)
+        pg.screenshot(path=str(OUT / "map_chokepoint_hormuz.png")); pg.click("#p-x")
+        pg.click("#tabs button[data-s=assets]"); pg.click("[data-m=future]"); pg.wait_for_timeout(500)
+        pg.screenshot(path=str(OUT / "map_assets_futures.png"))
         res["console_errors"] = errs
         b.close()
     srv.shutdown()

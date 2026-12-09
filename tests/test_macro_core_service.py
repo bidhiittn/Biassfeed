@@ -93,6 +93,11 @@ def test_panel_grounding_and_validator(svc):
     assert all(int(c) <= len(p["sources"]) for c in re.findall(r"\[(\d+)\]", bad))
 
 
+def test_spillover_only_region_still_labeled_synthetic(svc):
+    p = svc.country("XHRM")
+    assert p["synthetic"] and p["confidence"]["badge"] == "low" and "synthetic" in p["narrative"]["text"].lower()
+
+
 def test_country_without_data_says_no_data(svc):
     p = svc.country("BRB")
     assert p["status"] == "no data" and p["header"]["has_data"] is False and p["header"]["impact"] is None
